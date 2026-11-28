@@ -8,7 +8,7 @@ membuktikan sendiri hasilnya, sampai daftar masalah yang biasa muncul.
 | Repository | `https://github.com/Yenmau/tamper-proof-siem-dapp` (branch `main`, publik) |
 | Kontrak live (testnet) | Sepolia `0xB18DA38f4d54e342178C0fC23218FF1b8fCb645f` — **v4.0.0** (deploy ulang 29 Nov 2026 01:18 WIB, blok 12.231.670) |
 | Cara akses | Dijalankan lokal lewat Docker (tidak ada server publik) — lihat Bab 2 |
-| Versi dokumen | 15 November 2026 |
+| Versi dokumen | 29 November 2026 |
 
 ---
 

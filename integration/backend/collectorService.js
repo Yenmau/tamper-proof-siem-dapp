@@ -48,7 +48,7 @@ function collectCandidates() {
       console.log(`[${stamp()}] [!] index.ndjson baris ${bad.line}: ${bad.reason} (dilewati)`);
     }
   } else {
-    console.log(`[${stamp()}] ℹ ${INDEX_PATH} belum ada — pakai pemindaian folder`);
+    console.log(`[${stamp()}] ${INDEX_PATH} belum ada — pakai pemindaian folder`);
   }
 
   const known = new Set(fromIndex.map((e) => e.file));

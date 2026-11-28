@@ -1,4 +1,4 @@
-# 🚀 DEPLOY.md — Panduan Deploy ke Testnet
+# DEPLOY.md — Panduan Deploy ke Testnet
 
 Dokumen ini dipakai Vincent (Smart Contract / Web3 Lead) untuk men-deploy
 `SIEMLogger` ke testnet, lalu menyerahkan hasilnya ke **Yasin** (backend) dan
@@ -9,7 +9,7 @@ Dokumen ini dipakai Vincent (Smart Contract / Web3 Lead) untuk men-deploy
 
 ---
 
-## ✅ v4.0 — LIVE di Sepolia (redeploy 29 Nov 2026)
+## v4.0 — LIVE di Sepolia (redeploy 29 Nov 2026)
 
 | Item | Nilai |
 |---|---|
@@ -28,7 +28,7 @@ Dokumen ini dipakai Vincent (Smart Contract / Web3 Lead) untuk men-deploy
 | `0x08129667d39d7e380Ac08d1359FeB5AD85b796e9` | 11 Nov 2026 | v4.0.0, tapi di-deploy dari Remix dengan **optimizer OFF + solc 0.8.34 + EVM default** → runtime 19.377 byte (tidak cocok dengan build repo, gas deploy 30,7 juta). Digantikan 29 Nov 2026. |
 | `0x1E6b3BFb571910e05080dDD16ecc2AC0f760BbBd` | 10 Okt 2026 | v3.0 — belum punya registry aset. |
 
-⚠️ **Pelajaran penting:** kalau deploy dari Remix, set eksplisit solc `0.8.26`, `Enable optimization` + `runs 200`, dan EVM `paris`. Default Remix (solc terbaru, optimizer off) menghasilkan bytecode yang tidak bisa diverifikasi ulang dari repo. Cek hasilnya: `eth_getCode` harus **12.717 byte** dan metadata CBOR-nya berakhir `…64736f6c634300081a0033` (solc 0.8.26).
+**Pelajaran penting:** kalau deploy dari Remix, set eksplisit solc `0.8.26`, `Enable optimization` + `runs 200`, dan EVM `paris`. Default Remix (solc terbaru, optimizer off) menghasilkan bytecode yang tidak bisa diverifikasi ulang dari repo. Cek hasilnya: `eth_getCode` harus **12.717 byte** dan metadata CBOR-nya berakhir `…64736f6c634300081a0033` (solc 0.8.26).
 
 **Sisa yang masih terbuka:**
 
@@ -46,7 +46,7 @@ mengenal deployer sebagai `ADMIN`, jadi Yasin/Nat harus didaftarkan ulang lewat
 bagian 7. Verifikasi cepat dari Remix: `VERSION()` → `4.0.0` ·
 `getRoleName(0x78ab…)` → `SOC_ANALYST` · `getAssetCount()` → `0`.
 Sementara belum di-deploy, semua fitur v4.0 bisa dicoba lokal:
-`docker compose --profile local up -d --build` (lihat README bagian 🐳).
+`docker compose --profile local up -d --build` (lihat README bagian).
 
 ### Lama (sudah dikerjakan)
 
@@ -78,7 +78,7 @@ Verifikasi cepat dari Remix setelah deploy ulang:
 `getAssetCount()` → `0`.
 
 Sementara belum di-deploy ke Sepolia, semua fitur v4.0 bisa dicoba lokal:
-`docker compose --profile local up -d --build` (lihat README bagian 🐳).
+`docker compose --profile local up -d --build` (lihat README bagian).
 
 ---
 
@@ -120,7 +120,7 @@ Buka **MetaMask → pilih network di atas → Add network → Add a network manu
 | Currency symbol | `POL` |
 | Block explorer | `https://amoy.polygonscan.com` |
 
-> ⚠️ Gas token Amoy sekarang **POL**, bukan MATIC. Jangan pilih network
+>Gas token Amoy sekarang **POL**, bukan MATIC. Jangan pilih network
 > "Mumbai" — sudah dimatikan sejak April 2024.
 
 ---
@@ -147,7 +147,7 @@ Pilih salah satu (kalau gagal, coba berikutnya — faucet sering kena rate-limit
 Cara pakai: **copy alamat wallet MetaMask kamu** (yang `0x...`, dari tombol
 *Receive*) → tempel di faucet → Request.
 
-> 🔒 Aturan penting: faucet hanya butuh **alamat publik**. Jangan pernah
+> Aturan penting: faucet hanya butuh **alamat publik**. Jangan pernah
 > memasukkan *seed phrase* atau *private key* ke situs mana pun, termasuk faucet.
 
 Cek saldo sudah masuk di MetaMask (ikon mata di sebelah network).
@@ -161,10 +161,10 @@ Cek saldo sudah masuk di MetaMask (ikon mata di sebelah network).
    lalu copy-paste isi file `contracts/SIEMLogger.sol` dari repo ini.
 3. Tab **Solidity Compiler** (ikon "S" di sidebar kiri), set:
    - **Compiler** : `0.8.26`
-   - **Advanced Configurations → Enable optimization** : ✅ centang, **runs = 200**
+   - **Advanced Configurations → Enable optimization** : centang, **runs = 200**
    - **EVM Version** : `paris`
 4. Klik **Compile SIEMLogger.sol**.
-   Harus muncul tanda hijau ✅ dan **tidak ada error**.
+   Harus muncul tanda hijau dan **tidak ada error**.
 
 > Setting optimizer/EVM ini HARUS sama dengan `hardhat.config.js` di repo,
 > supaya ABI + bytecode yang dipakai tim identik.
@@ -252,13 +252,13 @@ Matriks izin:
 
 ```
 Role          tulis log   verify(+alarm)   verify view (gratis)   kelola role
-ADMIN             ✅            ✅                 ✅                  ✅
-SOC_ANALYST       ✅            ✅                 ✅                  ❌
-AUDITOR           ❌            ❌                 ✅                  ❌
-NONE / publik     ❌            ❌                 ✅                  ❌
+ADMIN
+SOC_ANALYST
+AUDITOR
+NONE / publik
 ```
 
-> 💡 Praktisnya: Yasin kirim transaksi dari akun yang sudah di-`addAnalyst`.
+> Praktisnya: Yasin kirim transaksi dari akun yang sudah di-`addAnalyst`.
 > Kalau Yasin belum punya akun khusus, pakai `addAdmin` ke akun MetaMask Yasin
 > dulu supaya dia bisa langsung kerja; perbaiki rolenya di akhir proyek.
 
@@ -269,7 +269,7 @@ NONE / publik     ❌            ❌                 ✅                  ❌
 Isi [`deployments.json`](deployments.json) di root repo (sumber tunggal alamat
 kontrak), lalu bagikan 3 hal ini ke grup:
 
-### 📤 Ke Yasin (Backend Log Collector)
+### Ke Yasin (Backend Log Collector)
 
 ```
 1. Contract Address : 0x................................
@@ -287,7 +287,7 @@ Yang perlu Yasin lakukan di skripnya:
 - **Role akun Yasin** harus sudah di-set dulu (langkah 7): `addAnalyst(<alamat
   akun server>)` supaya dia boleh `recordLogHash` / `verifyLogIntegrity`.
 
-### 📤 Ke Joseph (Frontend dApp)
+### Ke Joseph (Frontend dApp)
 
 ```
 1. Contract Address : 0x................................
@@ -299,7 +299,7 @@ Yang perlu Yasin lakukan di skripnya:
 Yang perlu Joseph lakukan di UI:
 - `getLogStatus(logId)` / `getLogEntry(logId)` untuk menampilkan status log.
 - `verifyLogIntegrityView(logId, hashSaatIni)` → pengecekan **gratis** (view,
-  tanpa gas) untuk menampilkan badge 🟢 AMAN / 🔴 TAMPERED.
+  tanpa gas) untuk menampilkan badge AMAN / TAMPERED.
 - `contract.on("TamperingDetected", (logId, expected, actual) => { ... })`
   → **ini yang bikin alarmnya real-time**: begitu backend menandai tamper,
   semua browser yang membuka web langsung menerima event dan bisa memunculkan

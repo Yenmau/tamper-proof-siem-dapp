@@ -1,4 +1,4 @@
-# 📍 STATUS PROYEK — checkpoint terakhir
+# STATUS PROYEK — checkpoint terakhir
 
 Dokumen ini adalah **titik lanjut**. Kalau sesi baru dibuka, baca ini dulu: isinya
 apa yang sudah jadi, bukti ujinya, cara menyalakan ulang, dan apa yang masih kurang.
@@ -11,7 +11,7 @@ bukti CRUD aset di kontrak baru tercatat on-chain).
 |---|---|
 | Commit di `main` | `04c62f9` (PR #22 — dokumen & alamat kontrak 29 Nov) · `ac347ba8` (PR #23 — checkpoint ini) |
 | PR / issue terbuka | 0 / 0 |
-| CI di `main` | ✅ hijau (3 job di `04c62f9`: kontrak+backend, dashboard, stack) |
+| CI di `main` | hijau (3 job di `04c62f9`: kontrak+backend, dashboard, stack) |
 | Test | 22 kontrak · 59 backend+API · 16 smoke API |
 | Kontrak Sepolia (LIVE) | `0xB18DA38f4d54e342178C0fC23218FF1b8fCb645f` — **v4.0.0** (deploy ulang 29 Nov 2026 01:18 WIB, blok 12.231.670; runtime **12.717 byte** = cocok dengan build repo) |
 | Role Sepolia | ADMIN `0x6BBd…e9297` · SOC_ANALYST `0x0725…3437` · AUDITOR `0x0EB6…0dd9` (dua terakhir = kelompok pengaudit eksternal) · Yasin `0x78ab…88a0` **belum** didaftarkan (menyusul) |
@@ -23,12 +23,12 @@ bukti CRUD aset di kontrak baru tercatat on-chain).
 
 | # | Requirement dApp Development | Status | Di mana |
 |---|---|---|---|
-| 1 | On-chain data disimpan di blockchain | ✅ | `contracts/SIEMLogger.sol` (hash log, aset, role) — **live di Sepolia v4.0.0** |
-| 2 | Tema aplikasi | ✅ | registry log anti-tamper + registry aset |
-| 3 | Authorization ≥3 role | ✅ | `ADMIN` / `SOC_ANALYST` / `AUDITOR` (on-chain) |
-| 4 | Authentication login pakai wallet address | ✅ | `Login.jsx` → `getRoleName(address)`; API off-chain verifikasi `personal_sign` |
-| 5 | On-chain CRUD (insert/view/update/delete) | ✅ | registry aset: `createAsset`/`getAsset`/`updateAsset`/`deleteAsset` |
-| 6 | Off-chain CRUD (insert/view/update/delete) | ✅ | `integration/backend/api/` (Express + MongoDB, data user) |
+| 1 | On-chain data disimpan di blockchain | Ya | `contracts/SIEMLogger.sol` (hash log, aset, role) — **live di Sepolia v4.0.0** |
+| 2 | Tema aplikasi | Ya | registry log anti-tamper + registry aset |
+| 3 | Authorization ≥3 role | Ya | `ADMIN` / `SOC_ANALYST` / `AUDITOR` (on-chain) |
+| 4 | Authentication login pakai wallet address | Ya | `Login.jsx` → `getRoleName(address)`; API off-chain verifikasi `personal_sign` |
+| 5 | On-chain CRUD (insert/view/update/delete) | Ya | registry aset: `createAsset`/`getAsset`/`updateAsset`/`deleteAsset` |
+| 6 | Off-chain CRUD (insert/view/update/delete) | Ya | `integration/backend/api/` (Express + MongoDB, data user) |
 
 Peta lengkap + bukti ada di [`README.md`](README.md) bagian **"Peta Requirement Tugas → Implementasi"**.
 
@@ -50,7 +50,7 @@ permanen `AssetDeleted`.
 | Dashboard, login SOC_ANALYST | tombol *hapus* mati, `createAsset` tetap jalan (216.402 gas) |
 | Dashboard, login AUDITOR | semua tombol tulis mati (read-only) |
 | Dashboard, mode hanya-baca | tabel + alarm tetap jalan, tulis mati |
-| Pipeline log v4.0 | batch direkam (253.904 gas) → serangan hapus baris → `TamperingDetected` (52.452 gas) → banner 🚨 + 🔴 TAMPERED |
+| Pipeline log v4.0 | batch direkam (253.904 gas) → serangan hapus baris → `TamperingDetected` (52.452 gas) → banner + TAMPERED |
 | CI | branch & `main` hijau 3/3 (termasuk cek ABI sinkron + validasi compose) |
 | **Sepolia v4.0 (29 Nov 2026)** | kontrak `0xB18DA38f…fCb645f`, `VERSION()` = `4.0.0` dibaca dari chain; `getRoleName` → ADMIN / SOC_ANALYST / AUDITOR; `getAssetCount()` = 1 |
 | **CRUD aset di Sepolia (29 Nov)** | `ASSET-001` create (1.199.323 gas) → update (67.925) → delete (107.056) → create ulang (1.019.706); event `AssetDeleted` permanen di blok 12.231.699 |
@@ -115,7 +115,7 @@ NODE_ENV=development node integration/backend/api/smoke-test.js   # 16 pemeriksa
 
 ```bash
 docker exec siem-victim sh -c 'f=$(ls /siem-batches/auth-*.log); sed -i "1d" "$f"'
-sleep 40 && docker logs siem-collector | tail -5     # 🔴 TAMPERED + alarm on-chain
+sleep 40 && docker logs siem-collector | tail -5     # TAMPERED + alarm on-chain
 ```
 
 **Reset bersih:** `docker compose --profile local down -v` lalu hapus isi
@@ -125,25 +125,25 @@ sleep 40 && docker logs siem-collector | tail -5     # 🔴 TAMPERED + alarm on-
 
 ## 4. Sisa pekerjaan (titik lanjut berikutnya)
 
-Urut prioritas. Tanda 🔑 = hanya bisa dikerjakan Vincent (butuh MetaMask/key sendiri).
+Urut prioritas. Tanda = hanya bisa dikerjakan Vincent (butuh MetaMask/key sendiri).
 
-1. ✅ **Redeploy v4.0 ke Sepolia — SELESAI 29 Nov 2026.** Kontrak
+1. **Redeploy v4.0 ke Sepolia — SELESAI 29 Nov 2026.** Kontrak
    `0xB18DA38f4d54e342178C0fC23218FF1b8fCb645f` (v4.0.0), tx `0x3f4c0a86…c6299` (blok 12.231.670).
    Runtime bytecode **12.717 byte** = identik dengan build repo (solc 0.8.26, optimizer runs 200, EVM paris).
    Alasan redeploy: kontrak 11 Nov (`0x08129667d39d7e380Ac08d1359FeB5AD85b796e9`) di-deploy dari Remix dengan
    optimizer OFF + solc 0.8.34 sehingga bytecode-nya 19.377 byte — tidak bisa diverifikasi ulang dari repo.
    Source kontrak baru terverifikasi di Blockscout & Sourcify (Etherscan belum, perlu API key).
-2. ⏳ **Daftar role:** `addAnalyst(0x0725…3437)` (blok 12231682) + `addAuditor(0x0EB6…0dd9)`
+2. **Daftar role:** `addAnalyst(0x0725…3437)` (blok 12231682) + `addAuditor(0x0EB6…0dd9)`
    (blok 12231683) — kelompok pengaudit eksternal, terpasang. **Sisa:** Yasin
    `0x78ab74A8d8AA1490ECB3F806fE1e25f40DcF88a0` belum didaftarkan (tunggu bagian backend dipakai),
    dan alamat **Nat (#6)** untuk `addAuditor`.
-3. ✅ **Dokumen sudah diperbarui** (`deployments.json`, `HANDOVER.md`, `README.md`,
+3. **Dokumen sudah diperbarui** (`deployments.json`, `HANDOVER.md`, `README.md`,
    `DEPLOY.md` + RPC `rpc.sepolia.org` yang 404 diganti `publicnode`).
    Bukti CRUD testnet: create `0xd058b32d…` → update `0xdc011de3…` → delete
    `0x4d3a6c7b…`, `getAssetCount` balik `0`, `getAsset('ASSET-001')` revert `AssetNotFound`.
 4. Opsional: verifikasi kontrak di Etherscan (belum di-verify — tombolnya masih
    tersedia di halaman kontrak) · deploy ke Amoy (`deployments.json`
-   slot `80002` masih kosong). ✅ Mode **Sepolia** pada dashboard sudah ada
+   slot `80002` masih kosong). Mode **Sepolia** pada dashboard sudah ada
    (PR #16: `docker-compose.sepolia.yml` + `dashboard-sepolia.bat`).
 5. Bukan bagian brief dApp, tapi jobdesk tim: skrip/skenario red team **Michael (#4)**
    dan laporan audit + CVSS **Nat (#6)** belum ada artefaknya di repo.
@@ -157,7 +157,7 @@ Urut prioritas. Tanda 🔑 = hanya bisa dikerjakan Vincent (butuh MetaMask/key s
 
 - **Satu `logId` = satu skrip backend.** `logCollector.js` (SHA-256 file) vs
   `merkleCollector.js` (Merkle Root) menghasilkan hash beda untuk file yang sama;
-  collector sekarang menahan alarm dan mencetak `⚠️ SALAH SKRIP` kalau ini terjadi.
+  collector sekarang menahan alarm dan mencetak `SALAH SKRIP` kalau ini terjadi.
 - **Jangan jalankan `infra/docker-compose.yml` (berdiri sendiri) bersamaan** dengan
   `docker-compose.yml` root — nama container, port 2222, dan folder `siem-batches` sama.
 - **Chain restart tanpa `down -v`?** Kosongkan `infra/siem-batches/`; kalau tidak,

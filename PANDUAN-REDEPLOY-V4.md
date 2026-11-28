@@ -1,4 +1,4 @@
-# ✅ Checklist Redeploy v4.0 ke Sepolia — klik-by-klik
+# Checklist Redeploy v4.0 ke Sepolia — klik-by-klik
 
 Buat Vincent (mikro). Tujuan: kontrak live di Sepolia jadi **v4.0.0** supaya fitur
 **registry aset (CRUD on-chain)** — poin 5 brief dApp — ada juga di testnet,
@@ -16,10 +16,10 @@ Anggaran waktu ±20 menit. Yang dibutuhkan: MetaMask + saldo Sepolia testnet.
 | Saldo Sepolia | **0.027973 ETH** (dicek 11 Nov 2026 lewat 2 RPC publik — masih ada sisa dari deploy v3.0, jadi **tidak perlu faucet**). Deploy v4.0 = **2.917.610 gas**; gasPrice Sepolia saat ini **69 wei** → biaya ≈ **0.0002 ETH**. Faucet cuma perlu kalau MetaMask minta priority fee > 9 gwei (lihat tabel di bawah) |
 | RPC Sepolia | `https://ethereum-sepolia-rpc.publicnode.com` — **bukan** `https://rpc.sepolia.org` (yang itu pernah 404) |
 | Explorer | `https://sepolia.etherscan.io` |
-| Setting compile (wajib sama dengan repo) | Solidity **0.8.26** · optimizer ✅ **runs 200** · EVM **paris** · viaIR **OFF** |
+| Setting compile (wajib sama dengan repo) | Solidity **0.8.26** · optimizer **runs 200** · EVM **paris** · viaIR **OFF** |
 | Constructor | tanpa parameter |
 
-> ⚠️ Kontrak lama `0x1E6b3BFb571910e05080dDD16ecc2AC0f760BbBd` (v3.0) tidak bisa
+>Kontrak lama `0x1E6b3BFb571910e05080dDD16ecc2AC0f760BbBd` (v3.0) tidak bisa
 > ditambal — bytecode tidak bisa di-upgrade. Karena itu harus deploy **kontrak baru**.
 
 ### Kalau ternyata tetap butuh saldo testnet (faucet)
@@ -31,7 +31,7 @@ Anggaran waktu ±20 menit. Yang dibutuhkan: MetaMask + saldo Sepolia testnet.
 | Alchemy | https://www.alchemy.com/faucets/ethereum-sepolia | perlu akun Alchemy (gratis), pilih Sepolia |
 | PoW Faucet | https://sepolia-faucet.pk910.de | tanpa login, "mining" di browser beberapa menit |
 
-🔒 Faucet **hanya butuh alamat publik** (`0x6BBd8F8c13dF812fbDEB6E13145E82F7c74e9297`).
+Faucet **hanya butuh alamat publik** (`0x6BBd8F8c13dF812fbDEB6E13145E82F7c74e9297`).
 Jangan pernah tempel seed phrase / private key ke situs mana pun.
 
 Cek saldo kapan saja: `https://sepolia.etherscan.io/address/0x6BBd8F8c13dF812fbDEB6E13145E82F7c74e9297`
@@ -53,10 +53,10 @@ Cek saldo kapan saja: `https://sepolia.etherscan.io/address/0x6BBd8F8c13dF812fbD
 3. Buka `D:\Projects\tamper-proof-siem-dapp\contracts\SIEMLogger.sol` di VS Code → **Select All → Copy** → paste ke file Remix. (Baris pertama harus `// SPDX-License-Identifier: MIT`, baris ke-2 `pragma solidity ^0.8.20;`)
 4. Tab **Solidity Compiler** (ikon "S"):
    - Compiler → pilih **0.8.26**
-   - **Advanced Configurations** → ✅ **Enable optimization** → **runs = 200**
+   - **Advanced Configurations** → **Enable optimization** → **runs = 200**
    - **EVM Version** → **paris**
 5. Klik **Compile SIEMLogger.sol**.
-   - ✅ Harus muncul centang hijau, **0 error**.
+   - Harus muncul centang hijau, **0 error**.
    - Cek di bagian bawah: **`VERSION`...? tidak ada** — cukup pastikan muncul tombol ABI. Kontrak versi ditandai `VERSION = "4.0.0"` di dalam kode (baris ~49).
 
 ## 3. Deploy
@@ -87,11 +87,11 @@ Buka **Deployed Contracts → SIEMLogger** → klik panah ke bawah fungsi-fungsi
 
 | Fungsi | Input | Hasil yang harus muncul |
 |---|---|---|
-| `VERSION` | — | `4.0.0` ✅ |
-| `getRoleName` | `0x6BBd8F8c13dF812fbDEB6E13145E82F7c74e9297` | `ADMIN` ✅ |
-| `getAssetCount` | — | `0` ✅ |
-| `getAssetIds` | — | `[]` ✅ |
-| `canManageAssets` | `0x6BBd8F8c13dF812fbDEB6E13145E82F7c74e9297` | `true` ✅ |
+| `VERSION` | — | `4.0.0` |
+| `getRoleName` | `0x6BBd8F8c13dF812fbDEB6E13145E82F7c74e9297` | `ADMIN` |
+| `getAssetCount` | — | `0` |
+| `getAssetIds` | — | `[]` |
+| `canManageAssets` | `0x6BBd8F8c13dF812fbDEB6E13145E82F7c74e9297` | `true` |
 
 Kalau `VERSION` masih `3.0.0` → **kamu sedang menunjuk kontrak lama**; deploy ulang (langkah 3).
 

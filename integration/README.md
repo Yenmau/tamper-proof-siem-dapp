@@ -1,4 +1,4 @@
-# 🔌 Integration Kit
+# Integration Kit
 
 Titik sambung antara smart contract (Vincent) dengan backend (Yasin) dan
 frontend (Joseph). Dua-duanya memakai ABI yang sama:
@@ -33,7 +33,7 @@ integration/
 
 ---
 
-## 🗄️ Sisi OFF-CHAIN: data user di MongoDB (API Express)
+##Sisi OFF-CHAIN: data user di MongoDB (API Express)
 
 Bagian brief yang minta "off-chain state management (insert, view, update, delete)"
 dipenuhi di [`backend/api/`](backend/api/README.md):
@@ -62,7 +62,7 @@ aset di kontrak (`src/components/AssetsPanel.jsx`).
 
 ---
 
-## 🐳 Cara tercepat: satu perintah (stack gabungan)
+## Cara tercepat: satu perintah (stack gabungan)
 
 Kalau tidak mau menyalakan tiap bagian manual, dari **root repo**:
 
@@ -90,8 +90,8 @@ sleep 40                      # tunggu putaran verifikasi collector
 docker logs siem-collector | tail -5
 ```
 
-Keluaran yang diharapkan: `🔴 TAMPERED …`, `alarm tercatat on-chain`, dan
-dashboard (http://127.0.0.1:8088) memunculkan banner merah + badge 🔴 TAMPERED.
+Keluaran yang diharapkan: `TAMPERED …`, `alarm tercatat on-chain`, dan
+dashboard (http://127.0.0.1:8088) memunculkan banner merah + badge TAMPERED.
 Reset bersih: `docker compose --profile local down -v` lalu hapus isi
 `infra/siem-batches/` (kecuali `.gitkeep`).
 
@@ -101,7 +101,7 @@ Reset bersih: `docker compose --profile local down -v` lalu hapus isi
 
 ---
 
-## 🧪 Coba manual, satu per satu (tanpa testnet, tanpa MetaMask)
+## Coba manual, satu per satu (tanpa testnet, tanpa MetaMask)
 
 Cara di bawah ini menjelaskan bagian-bagiannya sendiri-sendiri. Butuh 2 terminal.
 
@@ -136,13 +136,13 @@ node integration/backend/logCollector.js watch integration/backend/sample/auth.l
 # 5. tiru penyerang menghapus jejaknya
 grep -v "Failed password" integration/backend/sample/auth.log > t.tmp && mv t.tmp integration/backend/sample/auth.log
 
-# 6. cek lagi -> harus 🔴 TAMPERED + event TamperingDetected
+# 6. cek lagi -> harus TAMPERED + event TamperingDetected
 node integration/backend/logCollector.js watch integration/backend/sample/auth.log "auth.log#2026-10-09" 5 1
 
 # 7. tiru penyerang MENGHAPUS file log (skenario paling umum: buang jejak)
 rm integration/backend/sample/auth.log
 node integration/backend/logCollector.js watch integration/backend/sample/auth.log "auth.log#2026-10-09" 5 1
-#    → harus 🔴 FILE LOG HILANG + event TamperingDetected dengan
+#    → harus FILE LOG HILANG + event TamperingDetected dengan
 #      hash SERVER = 0x__LOG_FILE_MISSING__
 ```
 
@@ -158,7 +158,7 @@ dan import akun dev Hardhat (private key di atas) supaya saldonya ada.
 
 ---
 
-## 👤 Untuk Yasin (Backend Log Collector)
+## Untuk Yasin (Backend Log Collector)
 
 ### Setup
 
@@ -241,8 +241,8 @@ Contoh `logId` yang rapi (biar bisa di-*rotate* harian):
 
 | Skenario | hash yang dikirim | Hasil |
 |---|---|---|
-| Isi log diubah (mis. baris dihapus) | hash baru yang berbeda | 🔴 TAMPERED |
-| File log dihapus total | `0x__LOG_FILE_MISSING__` | 🔴 FILE LOG HILANG |
+| Isi log diubah (mis. baris dihapus) | hash baru yang berbeda | TAMPERED |
+| File log dihapus total | `0x__LOG_FILE_MISSING__` | FILE LOG HILANG |
 
 Kalau file log dihapus, skrip **tidak crash** — penghapusan diperlakukan sebagai
 tampering, karena menghapus jejak justru serangan yang paling sering dipakai.
@@ -282,9 +282,9 @@ Keduanya sekarang: CLI sama (`record` / `watch [intervalDetik] [maxIterasi]`),
 memakai kode bersama di [`backend/lib/collector-core.js`](backend/lib/collector-core.js),
 dan punya unit test tanpa jaringan: `npm run test:backend`.
 
-> ⚠️ **Jangan memakai dua skrip ini untuk `logId` yang sama.** Keduanya
+>**Jangan memakai dua skrip ini untuk `logId` yang sama.** Keduanya
 > menghasilkan hash berbeda untuk file yang identik, jadi pengecekan silang
-> melaporkan `false` — dan skrip akan mencetak `⚠️ SALAH SKRIP` lalu
+> melaporkan `false` — dan skrip akan mencetak `SALAH SKRIP` lalu
 > **menahan alarm** supaya `isTampered` tidak tercemar alarm palsu (flag itu
 > satu arah). Konvensinya tetap: satu `logId` dikelola satu skrip.
 
@@ -305,11 +305,11 @@ dan punya unit test tanpa jaringan: `npm run test:backend`.
       + verifikasi berkala, state disimpan di file JSON).
 - [x] dibungkus jadi container: service `collector` di `docker-compose.yml`
       (image `docker/app.Dockerfile`, entrypoint `docker/collector-entrypoint.sh`).
-      Rangkaian lengkapnya ada di bagian **🐳 Cara tercepat** di atas.
+      Rangkaian lengkapnya ada di bagian **Cara tercepat** di atas.
 
 ---
 
-## 👤 Untuk Joseph (SOC Dashboard — React)
+## Untuk Joseph (SOC Dashboard — React)
 
 Versi satu-file (`frontend/legacy-dashboard.html`, butuh MetaMask) sudah digantikan
 aplikasi **React + Vite + Tailwind** di [`integration/frontend/`](frontend/).
@@ -340,7 +340,7 @@ localStorage) — berguna untuk uji lokal.
 
 - **Registry log on-chain** — `getLogCount` + `getLogIdAt` + `getLogEntry`:
   logId, Merkle Root, waktu rekam, verifikasi terakhir, perekam, status.
-- **🚨 Alarm real-time** — event `TamperingDetected` → banner merah + judul tab
+- **Alarm real-time** — event `TamperingDetected` → banner merah + judul tab
   berkedip + baris di *Event Stream* (`LogRecorded` / `LogVerified` juga dicatat).
 - **Detail per log + panel bukti Merkle per baris (dihitung DI BROWSER)** —
   dashboard mengambil file batch + `…proofs.json`, lalu memverifikasi
@@ -358,7 +358,7 @@ localStorage) — berguna untuk uji lokal.
 
 ---
 
-## ⚠️ Catatan penting (jangan sampai salah)
+##Catatan penting (jangan sampai salah)
 
 1. **Event `TamperingDetected` tidak muncul sendiri.** Backend-lah yang
    memicunya lewat transaksi `verifyLogIntegrity`. Jadi kalau browser dibuka

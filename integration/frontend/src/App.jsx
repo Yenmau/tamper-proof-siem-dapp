@@ -68,7 +68,7 @@ export default function App() {
     const onTamper = (logId, expectedHash, actualHash) => {
       setAlarm({ logId, expectedHash, actualHash });
       setAlarmCount((n) => n + 1);
-      pushEvent("bad", `🚨 TamperingDetected — ${logId}`);
+      pushEvent("bad", `TamperingDetected — ${logId}`);
     };
     const onRecorded = (logId) => pushEvent("ok", `LogRecorded — ${logId}`);
     const onVerified = (logId, _hash, isMatch) =>
@@ -110,7 +110,7 @@ export default function App() {
     let flip = false;
     const t = setInterval(() => {
       flip = !flip;
-      document.title = flip ? "🚨 TAMPERING — SOC Dashboard" : "SOC Dashboard — Tamper-Proof SIEM";
+      document.title = flip ? "TAMPERING — SOC Dashboard" : "SOC Dashboard — Tamper-Proof SIEM";
     }, 800);
     return () => clearInterval(t);
   }, [alarm]);

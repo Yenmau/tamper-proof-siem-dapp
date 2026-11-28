@@ -1,8 +1,8 @@
-# 🌳 Merkle Log Collector (Jobdesk #2)
+# Merkle Log Collector (Jobdesk #2)
 
 Dokumen ini menjelaskan implementasi dari **Cryptographic & Backend Engineer (Jobdesk #2)**, yang menggunakan algoritma Merkle Tree untuk verifikasi integritas log, beserta penyimpanan log off-chain dengan **MongoDB**.
 
-## 💡 Konsep
+## Konsep
 
 Pendekatan `merkleCollector.js` memodifikasi skema hashing menjadi lebih detail:
 1. File log dipecah **baris demi baris**.
@@ -15,7 +15,7 @@ Pendekatan `merkleCollector.js` memodifikasi skema hashing menjadi lebih detail:
 - Kita bisa tahu **persis baris mana** yang dimodifikasi oleh hacker, tidak hanya sekadar mendeteksi adanya manipulasi pada file secara umum.
 - Menghemat biaya (gas fee) karena kita tidak menyimpan seluruh log di blockchain.
 
-## 🛠️ Prasyarat & Setup
+##Prasyarat & Setup
 
 1. **Pastikan MongoDB menyala**.
    Bisa pakai instalasi lokal, Docker, ataupun **MongoDB Atlas (Cloud)**.
@@ -28,7 +28,7 @@ Pendekatan `merkleCollector.js` memodifikasi skema hashing menjadi lebih detail:
    # Dependensi baru: merkletreejs, mongoose, dotenv
    ```
 
-## 🚀 Cara Menjalankan
+## Cara Menjalankan
 
 Sama seperti script dasar sebelumnya, ada empat mode. Buka terminal di root project.
 
@@ -42,7 +42,7 @@ Apa yang terjadi?
 - Membangun Merkle Tree, dan mengirim **Merkle Root** ke smart contract (on-chain).
 - Menulis **bukti Merkle per baris** ke `auth.log.auth.log-01.proofs.json`.
 
-> ⚠️ Jalankan `record` selagi file log masih **asli** — bukti dibuat dari isi file
+>Jalankan `record` selagi file log masih **asli** — bukti dibuat dari isi file
 > saat itu. Kalau file sudah diubah penyerang lalu di-`record`, yang tersegel
 > on-chain adalah versi palsunya (tidak ada baseline pembanding).
 
@@ -68,7 +68,7 @@ Apa yang terjadi?
   (MongoDB dulu, lalu `<fileLog>.<logId>.proofs.json`).
 - Untuk setiap baris: hitung `sha256(isi baris sekarang)`, lalu verifikasi proof-nya
   sampai menghasilkan Merkle Root on-chain.
-- Hasil per baris: `✅ TERBUKTI identik` atau `🔴 TIDAK TERBUKTI` (ditambah tampilan
+- Hasil per baris: `TERBUKTI identik` atau `TIDAK TERBUKTI` (ditambah tampilan
   isi asli vs sekarang). Exit code `1` kalau ada baris yang gagal.
 - **Hanya-baca**: tidak butuh `PRIVATE_KEY`, tidak butuh MongoDB, tidak menulis apa
   pun on-chain — auditor pun bisa menjalankannya.
@@ -97,7 +97,7 @@ Apa yang terjadi?
 
 ---
 
-## ⚠️ Syarat & batasan yang perlu diketahui
+##Syarat & batasan yang perlu diketahui
 
 **1. MongoDB OPSIONAL.** Isi `MONGO_URI` di `integration/backend/.env` kalau
 mau menyimpan baris log off-chain; biarkan kosong (default di `.env.example`)
@@ -120,7 +120,7 @@ yang sama.** Nilai yang dikirim berbeda untuk file yang identik (Merkle Root vs
 SHA-256 file utuh), sehingga pengecekan silang menghasilkan `false`. Sekarang
 hal itu **terdeteksi otomatis**: sebelum mengirim alarm, skrip membandingkan
 `logHash` on-chain dengan hasil hitung mode lain untuk file yang sama, lalu
-mencetak `⚠️ SALAH SKRIP` dan **tidak mengirim transaksi alarm** — supaya
+mencetak `SALAH SKRIP` dan **tidak mengirim transaksi alarm** — supaya
 `isTampered` tidak tercemar alarm palsu (flag itu satu arah, tidak bisa
 dikembalikan ke `false`). Diuji: file tidak berubah → `isTampered` tetap
 `false` setelah pengecekan silang.
@@ -149,7 +149,7 @@ berguna untuk menampilkan sisi manusianya: isi asli vs isi sekarang.
 proof + isi baris; penyerang yang bisa menulis file ini tetap tidak bisa membuat
 baris palsu lolos verifikasi, karena `prove` selalu mengecek proof itu terhadap
 Merkle Root **on-chain**. Kalau file bukti diubah, hasilnya justru
-`🔴 TIDAK TERBUKTI` (fail-closed). Nama file memuat `logId` supaya pola rotasi
+`TIDAK TERBUKTI` (fail-closed). Nama file memuat `logId` supaya pola rotasi
 (`auth.log#2026-10-09` vs `#2026-10-10`) tidak saling menimpa.
 
 **8. `prove` butuh artefak bukti, `watch` tidak.** Kalau bukti belum pernah

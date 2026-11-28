@@ -6,7 +6,7 @@ export default function AlarmBanner({ alarm, onDismiss }) {
     <div className="alarm-on mb-5 rounded border border-red-500/60 bg-red-950/60 p-4">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-lg font-bold text-red-300">🚨 TAMPERING DETECTED</p>
+          <p className="text-lg font-bold text-red-300">TAMPERING DETECTED</p>
           <p className="font-mono text-sm text-red-200">{alarm.logId}</p>
           <p className="mt-1 break-all font-mono text-xs text-red-300/80">
             hash asli : {shortHash(alarm.expectedHash, 18, 12)}

@@ -11,10 +11,10 @@ function uji(nama, fn) {
   try {
     fn();
     lulus++;
-    hasil.push(`  ✔ ${nama}`);
+    hasil.push(`LULUS ${nama}`);
   } catch (err) {
     gagal++;
-    hasil.push(`  ✘ ${nama}\n      ${err.message}`);
+    hasil.push(`GAGAL ${nama}\n      ${err.message}`);
   }
 }
 
@@ -22,10 +22,10 @@ async function ujiAsync(nama, fn) {
   try {
     await fn();
     lulus++;
-    hasil.push(`  ✔ ${nama}`);
+    hasil.push(`LULUS ${nama}`);
   } catch (err) {
     gagal++;
-    hasil.push(`  ✘ ${nama}\n      ${err.message}`);
+    hasil.push(`GAGAL ${nama}\n      ${err.message}`);
   }
 }
 

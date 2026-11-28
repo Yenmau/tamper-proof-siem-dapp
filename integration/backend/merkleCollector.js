@@ -45,7 +45,7 @@ async function tryFindInMongo(logId) {
     await mongoose.connect(MONGO_URI);
     return await LogModel.findOne({ logId });
   } catch (err) {
-    console.log("ℹ MongoDB tidak bisa dipakai (" + err.message + ") — lanjut dengan file bukti.");
+    console.log("MongoDB tidak bisa dipakai (" + err.message + ") — lanjut dengan file bukti.");
     return null;
   }
 }
@@ -104,12 +104,12 @@ async function cmdRecord(logFile, logId) {
       core.die("Error MongoDB: " + err.message);
     }
   } else {
-    console.log("ℹ Tanpa MongoDB: baris log tidak disimpan off-chain (diff per baris tidak akan tersedia).");
+    console.log("Tanpa MongoDB: baris log tidak disimpan off-chain (diff per baris tidak akan tersedia).");
   }
 
   try {
     const tx = await contract.recordLogHash(logId, info.hash);
-    console.log("⏳ transaksi terkirim:", tx.hash);
+    console.log("transaksi terkirim:", tx.hash);
     const rc = await tx.wait();
     console.log("[OK] Merkle Root terkunci on-chain. gas:", rc.gasUsed.toString());
     const link = core.explorerLink(tx.hash);
@@ -290,7 +290,7 @@ async function cmdProve(logFile, logId, indexArg) {
     ["Root on-chain", onChainRoot],
     ["Sumber bukti", String(artifacts.source)],
     ["Baris di artefak", String(artifacts.lineCount)],
-    ["isTampered", entry.isTampered ? "true 🔴" : "false 🟢"],
+    ["isTampered", entry.isTampered ? "true" : "false"],
   ]);
 
   if (!sinkron) {
@@ -412,7 +412,7 @@ async function cmdBatch(manifestPath) {
       akanKirim.map((e) => e.logId),
       akanKirim.map((e) => e.hash)
     );
-    console.log("⏳ transaksi batch terkirim:", tx.hash);
+    console.log("transaksi batch terkirim:", tx.hash);
     const rc = await tx.wait();
     const gas = BigInt(rc.gasUsed.toString());
     console.log("[OK] " + akanKirim.length + " logId terkunci on-chain dalam 1 transaksi.");

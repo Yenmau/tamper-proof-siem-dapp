@@ -116,8 +116,8 @@ export default function ProofPanel({ config, contract, logId, entry, onEvent }) 
             <>
               <p className={state.failed === 0 ? "text-emerald-300" : "text-red-300"}>
                 {state.failed === 0
-                  ? `✅ ${state.proven} baris TERBUKTI identik dengan yang tersegel on-chain`
-                  : `🔴 ${state.failed} dari ${state.expectedLines} baris TIDAK TERBUKTI (${state.proven} masih identik)`}
+                  ? `${state.proven} baris TERBUKTI identik dengan yang tersegel on-chain`
+                  : `${state.failed} dari ${state.expectedLines} baris TIDAK TERBUKTI (${state.proven} masih identik)`}
               </p>
               {state.perLine.map((l) => (
                 <div key={l.index} className="rounded border border-red-900/60 bg-red-950/30 p-2 font-mono text-[11px] text-red-200">
@@ -130,7 +130,7 @@ export default function ProofPanel({ config, contract, logId, entry, onEvent }) 
           )}
           {state.viewResult !== null && (
             <p className={state.viewResult ? "text-emerald-300" : "text-red-300"}>
-              Cek ulang gratis dari browser (verifyLogIntegrityView): {state.viewResult ? "🟢 hash server == hash on-chain" : "🔴 hash server ≠ hash on-chain"}
+              Cek ulang gratis dari browser (verifyLogIntegrityView): {state.viewResult ? "hash server == hash on-chain" : "hash server ≠ hash on-chain"}
               <span className="text-slate-500"> · root hitung-browser {shortHash(state.browserRoot, 12, 8)}</span>
             </p>
           )}

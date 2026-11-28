@@ -61,9 +61,9 @@ export default function LogTable({ rows, selected, onSelect, filter, setFilter, 
                 <td className="px-3 py-2 text-slate-400">{shortAddr(r.recordedBy)}</td>
                 <td className="px-3 py-2">
                   {r.isTampered ? (
-                    <span className="rounded bg-red-950 px-2 py-0.5 text-red-300">🔴 TAMPERED</span>
+                    <span className="rounded bg-red-950 px-2 py-0.5 text-red-300">TAMPERED</span>
                   ) : (
-                    <span className="rounded bg-emerald-950 px-2 py-0.5 text-emerald-300">🟢 AMAN</span>
+                    <span className="rounded bg-emerald-950 px-2 py-0.5 text-emerald-300">AMAN</span>
                   )}
                 </td>
               </tr>

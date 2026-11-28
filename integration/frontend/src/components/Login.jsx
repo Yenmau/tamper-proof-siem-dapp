@@ -34,7 +34,7 @@ export default function Login({ config, onLogin, onSkip, notice }) {
   return (
     <main className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center p-6 text-slate-200">
       <div className="rounded-lg border border-soc-line bg-soc-panel p-6">
-        <h1 className="text-2xl font-semibold text-slate-100">🛡️ Tamper-Proof SIEM</h1>
+        <h1 className="text-2xl font-semibold text-slate-100">Tamper-Proof SIEM</h1>
         <p className="mt-1 text-sm text-slate-400">
           Login memakai <span className="font-mono text-slate-300">wallet address</span> · {config?.networkName || "—"} · chainId{" "}
           {config?.chainId ?? "—"}

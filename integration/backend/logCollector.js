@@ -22,7 +22,7 @@ async function cmdRecord(logFile, logId) {
 
   try {
     const tx = await contract.recordLogHash(logId, info.hash);
-    console.log("⏳ transaksi terkirim:", tx.hash);
+    console.log("transaksi terkirim:", tx.hash);
     const rc = await tx.wait();
     console.log("[OK] hash terkunci on-chain. gas:", rc.gasUsed.toString());
     const link = core.explorerLink(tx.hash);
@@ -162,7 +162,7 @@ async function cmdBatch(manifestPath) {
       akanKirim.map((e) => e.logId),
       akanKirim.map((e) => e.hash)
     );
-    console.log("⏳ transaksi batch terkirim:", tx.hash);
+    console.log("transaksi batch terkirim:", tx.hash);
     const rc = await tx.wait();
     const gas = BigInt(rc.gasUsed.toString());
     console.log("[OK] " + akanKirim.length + " logId terkunci on-chain dalam 1 transaksi.");
