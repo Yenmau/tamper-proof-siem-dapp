@@ -3,19 +3,19 @@
 Dokumen ini adalah **titik lanjut**. Kalau sesi baru dibuka, baca ini dulu: isinya
 apa yang sudah jadi, bukti ujinya, cara menyalakan ulang, dan apa yang masih kurang.
 
-**Checkpoint 5 — 14 November 2026** (dApp Development: requirement brief terpenuhi di
-kode **dan sudah live di testnet** — kontrak v4.0 di Sepolia, 3 role terpasang, CRUD
-aset + CRUD data user teruji; stack sekarang bisa dinyalakan 1 klik lewat `.bat`).
+**Checkpoint 6 — 29 November 2026** (redeploy kontrak ke Sepolia dengan setting compile
+yang benar — bytecode sekarang cocok dengan build repo; role kelompok pengaudit terpasang,
+bukti CRUD aset di kontrak baru tercatat on-chain).
 
 | Item | Nilai |
 |---|---|
-| `main` terakhir | `d39b3f7` (merge PR #16 — skrip pintasan `.bat` + dashboard mode Sepolia) |
+| `main` terakhir | `0cab1a0` (merge PR #21 — PR dokumen alamat kontrak baru sedang berjalan) |
 | PR / issue terbuka | 0 / 0 |
 | CI di `main` | ✅ hijau (3 workflow di `d39b3f7`: kontrak+backend, dashboard, stack) |
 | Test | 22 kontrak · 59 backend+API · 16 smoke API |
-| Kontrak Sepolia (LIVE) | `0x08129667d39d7e380Ac08d1359FeB5AD85b796e9` — **v4.0.0** (deploy 11 Nov 2026 10:04 WIB) |
-| Role Sepolia | ADMIN `0x6BBd…e9297` · SOC_ANALYST `0x78ab…88a0` · AUDITOR `0x5B2f…a5d0` (akun uji, Nat menyusul) |
-| Nyalakan stack | klik `jalankan-dashboard-sepolia.bat` (dashboard → kontrak Sepolia) atau `docker compose --profile local up -d` (chain lokal) |
+| Kontrak Sepolia (LIVE) | `0xB18DA38f4d54e342178C0fC23218FF1b8fCb645f` — **v4.0.0** (deploy ulang 29 Nov 2026 01:18 WIB, blok 12.231.670; runtime **12.717 byte** = cocok dengan build repo) |
+| Role Sepolia | ADMIN `0x6BBd…e9297` · SOC_ANALYST `0x0725…3437` · AUDITOR `0x0EB6…0dd9` (dua terakhir = kelompok pengaudit eksternal) · Yasin `0x78ab…88a0` **belum** didaftarkan (menyusul) |
+| Nyalakan stack | klik `dashboard-sepolia.bat` (dashboard → kontrak Sepolia) atau `docker compose --profile local up -d` (chain lokal) |
 
 ---
 
@@ -52,8 +52,8 @@ permanen `AssetDeleted`.
 | Dashboard, mode hanya-baca | tabel + alarm tetap jalan, tulis mati |
 | Pipeline log v4.0 | batch direkam (253.904 gas) → serangan hapus baris → `TamperingDetected` (52.452 gas) → banner 🚨 + 🔴 TAMPERED |
 | CI | branch & `main` hijau 3/3 (termasuk cek ABI sinkron + validasi compose) |
-| **Sepolia v4.0 (11 Nov 2026)** | kontrak `0x08129667…D85b796e9`, `VERSION()` = `4.0.0` dibaca dari chain; `getRoleName` → ADMIN / SOC_ANALYST / AUDITOR; `canManageAssets(AUDITOR)` = `false` |
-| **CRUD aset di Sepolia** | `ASSET-001` create (1.022.303 gas) → update (69.350) → delete (108.913), lalu `getAssetCount` = `0` dan `getAsset('ASSET-001')` revert `AssetNotFound` |
+| **Sepolia v4.0 (29 Nov 2026)** | kontrak `0xB18DA38f…fCb645f`, `VERSION()` = `4.0.0` dibaca dari chain; `getRoleName` → ADMIN / SOC_ANALYST / AUDITOR; `getAssetCount()` = 1 |
+| **CRUD aset di Sepolia (29 Nov)** | `ASSET-001` create (1.199.323 gas) → update (67.925) → delete (107.056) → create ulang (1.019.706); event `AssetDeleted` permanen di blok 12.231.699 |
 
 Angka gas CRUD aset (chain lokal): create ~233k · update ~52k · delete ~60k. Di Sepolia
 angkanya lebih besar (Remix menaksir gas limit tinggi): create 1.022.303 · update 69.350 ·
@@ -86,8 +86,8 @@ harus dibereskan dulu.
 
 | File (klik dua kali) | Isi |
 |---|---|
-| `jalankan-stack-lokal.bat` | mode **chain lokal** (chainId 31337) — dipakai untuk demo alarm tampering; aman dijalankan setelah laptop baru dinyalakan |
-| `jalankan-dashboard-sepolia.bat` | `up -d` stack, lalu mengarahkan **dashboard ke kontrak v4.0 Sepolia** (`0x08129667…6e9`) |
+| `stack-lokal.bat` | mode **chain lokal** (chainId 31337) — dipakai untuk demo alarm tampering; aman dijalankan setelah laptop baru dinyalakan |
+| `dashboard-sepolia.bat` | `up -d` stack, lalu mengarahkan **dashboard ke kontrak v4.0 Sepolia** (`0xB18DA38f…fCb645f`) |
 | `matikan-stack.bat` | `docker compose down` **tanpa** menghapus data (chain, MongoDB, batch log tetap tersimpan) |
 
 Dashboard mode Sepolia memakai override [`docker-compose.sepolia.yml`](docker-compose.sepolia.yml);
@@ -127,17 +127,16 @@ sleep 40 && docker logs siem-collector | tail -5     # 🔴 TAMPERED + alarm on-
 
 Urut prioritas. Tanda 🔑 = hanya bisa dikerjakan Vincent (butuh MetaMask/key sendiri).
 
-1. ✅ **Deploy ulang v4.0 ke Sepolia — SELESAI 11 Nov 2026.** Kontrak
-   `0x08129667d39d7e380Ac08d1359FeB5AD85b796e9` (v4.0.0), tx
-   `0x55dcef0670a07e63b97e853c17b23c5175ab77740b3e024263a40775a1a5311a`.
-   Fitur registry aset & RBAC sudah aktif di testnet; selector
-   `createAsset`/`updateAsset`/`deleteAsset`/`getAsset*` terbukti ada di bytecode
-   Sepolia. Catatan: deploy kali ini memakai **30.719.107 gas (~0.046 ETH)** —
-   anomali yang sama seperti deploy v3.0 (14,16 juta gas), layak dibahas di laporan.
-2. ✅ **Daftar role ULANG — SELESAI:** `addAnalyst(0x78ab74A8d8AA1490ECB3F806fE1e25f40DcF88a0)`
-   (Yasin, SOC_ANALYST, blok 12108978) · `addAuditor(0x5B2f712b539171b1Ff4b6812AAB09A6F6b15a5d0)`
-   (AUDITOR, blok 12108984 — **akun uji Vincent, sementara**).
-   Sisa: begitu alamat **Nat (#6)** ada → `removeRole(0x5B2f…)` + `addAuditor(<alamat Nat>)`.
+1. ✅ **Redeploy v4.0 ke Sepolia — SELESAI 29 Nov 2026.** Kontrak
+   `0xB18DA38f4d54e342178C0fC23218FF1b8fCb645f` (v4.0.0), tx `0x3f4c0a86…c6299` (blok 12.231.670).
+   Runtime bytecode **12.717 byte** = identik dengan build repo (solc 0.8.26, optimizer runs 200, EVM paris).
+   Alasan redeploy: kontrak 11 Nov (`0x08129667d39d7e380Ac08d1359FeB5AD85b796e9`) di-deploy dari Remix dengan
+   optimizer OFF + solc 0.8.34 sehingga bytecode-nya 19.377 byte — tidak bisa diverifikasi ulang dari repo.
+   Source kontrak baru terverifikasi di Blockscout & Sourcify (Etherscan belum, perlu API key).
+2. ⏳ **Daftar role:** `addAnalyst(0x0725…3437)` (blok 12231682) + `addAuditor(0x0EB6…0dd9)`
+   (blok 12231683) — kelompok pengaudit eksternal, terpasang. **Sisa:** Yasin
+   `0x78ab74A8d8AA1490ECB3F806fE1e25f40DcF88a0` belum didaftarkan (tunggu bagian backend dipakai),
+   dan alamat **Nat (#6)** untuk `addAuditor`.
 3. ✅ **Dokumen sudah diperbarui** (`deployments.json`, `HANDOVER.md`, `README.md`,
    `DEPLOY.md` + RPC `rpc.sepolia.org` yang 404 diganti `publicnode`).
    Bukti CRUD testnet: create `0xd058b32d…` → update `0xdc011de3…` → delete
@@ -145,7 +144,7 @@ Urut prioritas. Tanda 🔑 = hanya bisa dikerjakan Vincent (butuh MetaMask/key s
 4. Opsional: verifikasi kontrak di Etherscan (belum di-verify — tombolnya masih
    tersedia di halaman kontrak) · deploy ke Amoy (`deployments.json`
    slot `80002` masih kosong). ✅ Mode **Sepolia** pada dashboard sudah ada
-   (PR #16: `docker-compose.sepolia.yml` + `jalankan-dashboard-sepolia.bat`).
+   (PR #16: `docker-compose.sepolia.yml` + `dashboard-sepolia.bat`).
 5. Bukan bagian brief dApp, tapi jobdesk tim: skrip/skenario red team **Michael (#4)**
    dan laporan audit + CVSS **Nat (#6)** belum ada artefaknya di repo.
 6. **Form pengumpulan belum keluar.** Begitu dikasih, cek formatnya (zip? link repo?
@@ -173,9 +172,9 @@ Urut prioritas. Tanda 🔑 = hanya bisa dikerjakan Vincent (butuh MetaMask/key s
   jadi build selalu berhenti di tahap load metadata. Pakai `up -d` biasa (image lokal sudah ada).
 - **Chain lokal tidak menyimpan state.** Setiap kali container `siem-chain` (atau laptop) restart,
   chain kembali ke blok 0 dan **kontraknya hilang**. Karena itu selalu jalankan
-  `docker compose --profile local up -d` (atau `jalankan-stack-lokal.bat`) setelah nyala —
+  `docker compose --profile local up -d` (atau `stack-lokal.bat`) setelah nyala —
   service `deploy` idempoten: ia cek `eth_getCode`, deploy ulang kalau kosong, lalu menulis
-  ulang alamat ke `/state`. `jalankan-dashboard-sepolia.bat` juga sudah menjalankan `up -d`
+  ulang alamat ke `/state`. `dashboard-sepolia.bat` juga sudah menjalankan `up -d`
   lebih dulu, jadi aman dipakai dari kondisi dingin.
 - **`.sh` wajib LF.** CRLF bikin shebang gagal di dalam container; CI menolaknya.
 - **`main` dilindungi ruleset** → semua perubahan lewat branch + PR. `gh` belum login;
@@ -199,7 +198,7 @@ Urut prioritas. Tanda 🔑 = hanya bisa dikerjakan Vincent (butuh MetaMask/key s
 | `29e18c7` | CI: cek drift hanya untuk ABI |
 | `e3bf713`, `ff394a9` (PR #14) | `STATUS.md` jadi checkpoint "titik lanjut" |
 | `b929897` (PR #15) | dokumen: kontrak v4.0 LIVE di Sepolia — alamat baru, role, bukti CRUD testnet |
-| `d39b3f7` (PR #16) | skrip pintasan `jalankan-dashboard-sepolia.bat` / `matikan-stack.bat` + override dashboard mode Sepolia |
+| `d39b3f7` (PR #16) | skrip pintasan `dashboard-sepolia.bat` / `matikan-stack.bat` + override dashboard mode Sepolia |
 
 Kontrak **tidak berubah** sejak v4.0.0 kecuali kalau ada perbaikan baru — kalau
 mengubah `.sol`, jalankan `npm run export-abi` (ABI dicek CI) dan naikkan `VERSION`.

@@ -23,7 +23,7 @@ Terakhir diperbarui: 2026-10-10 (sesi 2)
 |---|---|---|
 | `contracts/SIEMLogger.sol` | ✅ | [contracts/SIEMLogger.sol](contracts/SIEMLogger.sol) |
 | `contracts/SIEMLogger.json` (ABI) | ✅ 60 entri | [contracts/SIEMLogger.json](contracts/SIEMLogger.json) |
-| Contract Address hasil testnet | ✅ Sepolia `0x08129667d39d7e380Ac08d1359FeB5AD85b796e9` (v4.0.0, 11 Nov 2026) | [deployments.json](deployments.json) |
+| Contract Address hasil testnet | ✅ Sepolia `0xB18DA38f4d54e342178C0fC23218FF1b8fCb645f` (v4.0.0, redeploy 29 Nov 2026) | [deployments.json](deployments.json) |
 
 Itu saja. **4 dari 4 tugas beres.** ✅
 
@@ -37,12 +37,12 @@ Kontrak sudah **live di Sepolia**. Tidak ada lagi langkah deploy yang tersisa.
 
 | Item | Nilai |
 |---|---|
-| Contract Address | `0x08129667d39d7e380Ac08d1359FeB5AD85b796e9` (v4.0.0 — 11 Nov 2026) |
-| Deploy tx hash | `0x55dcef0670a07e63b97e853c17b23c5175ab77740b3e024263a40775a1a5311a` |
+| Contract Address | `0xB18DA38f4d54e342178C0fC23218FF1b8fCb645f` (v4.0.0 — redeploy 29 Nov 2026) |
+| Deploy tx hash | `0x3f4c0a86f10679827eace097ae445edc2618ba2d88c37715224c29f4033c6299` |
 | Network | Sepolia (chainId `11155111`) |
-| Deployed | 2026-11-11 10:04 WIB (blok 12108967) |
-| Explorer | https://sepolia.etherscan.io/address/0x08129667d39d7e380Ac08d1359FeB5AD85b796e9 |
-| Tercatat di | [`deployments.json`](deployments.json) — commit `a384439` |
+| Deployed | 2026-11-29 01:18 WIB (blok 12231670) |
+| Explorer | https://eth-sepolia.blockscout.com/address/0xB18DA38f4d54e342178C0fC23218FF1b8fCb645f |
+| Tercatat di | [`deployments.json`](deployments.json) |
 
 Prosedur lengkap (untuk Amoy atau re-deploy) tetap ada di **[DEPLOY.md](DEPLOY.md)**.
 
@@ -59,7 +59,7 @@ Dari Remix, fungsi di **Deployed Contracts** (dikirim dari akun deployer/owner):
 | Akun | Alamat | Role | Status |
 |---|---|---|---|
 | Vincent (owner) | `0x6BBd8F8c13dF812fbDEB6E13145E82F7c74e9297` | ADMIN | ✅ otomatis saat deploy |
-| Yasin (#2) | `0x78ab74A8d8AA1490ECB3F806fE1e25f40DcF88a0` | SOC_ANALYST | ✅ terpasang (blok 11885571) |
+| Yasin (#2) | `0x78ab74A8d8AA1490ECB3F806fE1e25f40DcF88a0` | SOC_ANALYST | ⏳ belum didaftarkan di kontrak 29 Nov (menyusul) |
 | Nat (#6) | — | AUDITOR | ⏳ menunggu alamat |
 
 Fungsi: `addAnalyst` / `addAuditor` / `addAdmin` / `setRole` / `removeRole` (butuh ADMIN).

@@ -2,7 +2,7 @@ services:
   dashboard:
     environment:
       RPC_URL: https://ethereum-sepolia-rpc.publicnode.com
-      CONTRACT_ADDRESS: 0x08129667d39d7e380Ac08d1359FeB5AD85b796e9
+      CONTRACT_ADDRESS: 0xB18DA38f4d54e342178C0fC23218FF1b8fCb645f
       API_BASE_URL: http://127.0.0.1:8089
       CHAIN_ID: "11155111"
       NETWORK_NAME: Sepolia testnet

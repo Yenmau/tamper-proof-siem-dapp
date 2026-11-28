@@ -1,12 +1,12 @@
 # 🤝 HANDOVER — dari #1 (Smart Contract) ke Tim
 
 Dokumen serah terima. Ditulis oleh **Vincent (#1 — Smart Contract Developer / Web3 Lead)**.
-Terakhir diperbarui: 2026-11-11 (kontrak v4.0 **sudah live di Sepolia**, role terpasang, CRUD aset teruji).
+Terakhir diperbarui: 2026-11-29 (kontrak v4.0 **di-redeploy ke Sepolia dengan setting compile yang benar**, role kelompok pengaudit terpasang, CRUD aset teruji ulang).
 
-> **Status v4.0:** kontrak v4.0 sudah di-deploy ulang ke Sepolia
-> (`0x08129667d39d7e380Ac08d1359FeB5AD85b796e9`, 11 Nov 2026) dan **semua role sudah
-> didaftarkan ulang** di alamat baru itu. Alamat v3.0 lama (`0x1E6b…0BbBd`) sudah tidak
-> dipakai — selalu baca alamat terbaru dari [`deployments.json`](deployments.json).
+> **Status v4.0:** kontrak v4.0 di-redeploy ke Sepolia pada **29 Nov 2026**
+> (`0xB18DA38f4d54e342178C0fC23218FF1b8fCb645f`, blok 12.231.670). Alamat 11 Nov (`0x08129667d39d7e380Ac08d1359FeB5AD85b796e9`) sudah tidak
+> dipakai karena bytecode-nya tidak cocok dengan build repo (optimizer OFF di Remix).
+> Selalu baca alamat terbaru dari [`deployments.json`](deployments.json).
 
 Tujuannya: supaya **Yasin (#2 backend)** dan **Joseph (#5 frontend)** langsung paham
 apa yang sudah jadi, apa yang mereka terima, dan dari mana mereka mulai.
@@ -17,13 +17,13 @@ apa yang sudah jadi, apa yang mereka terima, dan dari mana mereka mulai.
 
 | Item | Nilai |
 |---|---|
-| Contract Address | `0x08129667d39d7e380Ac08d1359FeB5AD85b796e9` |
+| Contract Address | `0xB18DA38f4d54e342178C0fC23218FF1b8fCb645f` |
 | Network | Sepolia (chainId `11155111`) |
 | RPC yang dipakai | `https://ethereum-sepolia-rpc.publicnode.com` |
-| Explorer | https://sepolia.etherscan.io/address/0x08129667d39d7e380Ac08d1359FeB5AD85b796e9 |
+| Explorer | https://eth-sepolia.blockscout.com/address/0xB18DA38f4d54e342178C0fC23218FF1b8fCb645f (source terverifikasi di sini) |
 | ABI | [`contracts/SIEMLogger.json`](contracts/SIEMLogger.json) |
 | Versi kontrak | `4.0.0` |
-| Tx deploy | `0x55dcef06…a5311a` (blok 12108967, 11 Nov 2026 10:04 WIB) |
+| Tx deploy | `0x3f4c0a86…c6299` (blok 12231670, 29 Nov 2026 01:18 WIB) |
 | Sumber tunggal alamat | [`deployments.json`](deployments.json) |
 
 Owner / **ADMIN** = akun deployer (`0x6bbd8f8c13df812fbdeb6e13145e82f7c74e9297`).
@@ -35,7 +35,9 @@ Selalu baca alamat terbaru dari `deployments.json`, jangan hardcode di banyak te
 
 ### Yasin (#2 — Cryptographic & Backend Engineer)
 
-Terima: Contract Address, chainId `11155111`, RPC URL, ABI, dan **role SOC_ANALYST** (sudah terpasang).
+Terima: Contract Address, chainId `11155111`, RPC URL, ABI, dan **role SOC_ANALYST**.
+⚠️ Per 29 Nov 2026 role Yasin **belum** didaftarkan di kontrak baru — minta Vincent menjalankan
+`addAnalyst(0x78ab74A8d8AA1490ECB3F806fE1e25f40DcF88a0)` saat bagian backend diarahkan ke Sepolia.
 Titik mulai: [`integration/backend/`](integration/backend/) — `logCollector.js`, `merkleCollector.js`, `.env.example`, `sample/auth.log`.
 
 Ada **dua** skrip backend, pilih salah satu per `logId` (jangan dicampur):
@@ -92,16 +94,17 @@ dan gratis (0 gas). Tidak ada fungsi tulis yang dipanggil dari frontend.
 | Akun | Alamat publik | Role | Status |
 |---|---|---|---|
 | Vincent (#1, owner/deployer) | `0x6BBd8F8c13dF812fbDEB6E13145E82F7c74e9297` | ADMIN | ✅ otomatis saat deploy |
-| Yasin (#2, backend) | `0x78ab74A8d8AA1490ECB3F806fE1e25f40DcF88a0` | SOC_ANALYST | ✅ terpasang (blok 12108978) |
-| Akun uji Vincent (sementara) | `0x5B2f712b539171b1Ff4b6812AAB09A6F6b15a5d0` | AUDITOR | ✅ terpasang (blok 12108984) |
+| Yasin (#2, backend) | `0x78ab74A8d8AA1490ECB3F806fE1e25f40DcF88a0` | SOC_ANALYST | ⏳ **belum didaftarkan di kontrak 29 Nov** (menyusul saat backend dipakai) |
+| Kelompok pengaudit (matkul) | `0x0725f41186fB0c2fc99893b303f74d0421d23437` | SOC_ANALYST | ✅ terpasang (blok 12231682) |
+| Kelompok pengaudit (matkul) | `0x0EB6a47d5284390BF37B924386547F970b2b0dd9` | AUDITOR | ✅ terpasang (blok 12231683) |
 | Nat (#6, auditor) | — | AUDITOR | ⏳ menunggu alamat (akan menggantikan akun uji di atas) |
 
 Yang masih pending:
 
-- [ ] `removeRole(0x5B2f712b539171b1Ff4b6812AAB09A6F6b15a5d0)` lalu `addAuditor(<alamat Nat>)`
-      — pemegang AUDITOR saat ini **akun uji Vincent sendiri**, bukan akun Nat. Jangan
-      ditulis sebagai milik Nat sampai alamatnya benar-benar diganti.
+- [ ] `addAnalyst(0x78ab74A8d8AA1490ECB3F806fE1e25f40DcF88a0)` — role Yasin di kontrak 29 Nov.
+- [ ] Alamat **Nat (#6)** → `addAuditor(<alamat Nat>)` (sekarang AUDITOR dipegang kelompok pengaudit, bukan akun uji Vincent).
 - [ ] (opsional) Verifikasi kontrak di Etherscan agar bisa dibaca/ditulis dari explorer
+      — source kontrak 29 Nov sudah terverifikasi di Blockscout & Sourcify.
 
 Cara minta role: kirim **alamat publik** ke Vincent — format `0x...` (42 karakter),
 diambil dari bagian **Ethereum** di MetaMask (bukan Bitcoin/Solana/Tron/Stellar).

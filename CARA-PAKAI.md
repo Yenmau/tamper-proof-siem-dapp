@@ -6,7 +6,7 @@ membuktikan sendiri hasilnya, sampai daftar masalah yang biasa muncul.
 | Item | Nilai |
 |---|---|
 | Repository | `https://github.com/Yenmau/tamper-proof-siem-dapp` (branch `main`, publik) |
-| Kontrak live (testnet) | Sepolia `0x08129667d39d7e380Ac08d1359FeB5AD85b796e9` — **v4.0.0** (deploy 11 Nov 2026 10:04 WIB, blok 12.108.967) |
+| Kontrak live (testnet) | Sepolia `0xB18DA38f4d54e342178C0fC23218FF1b8fCb645f` — **v4.0.0** (deploy ulang 29 Nov 2026 01:18 WIB, blok 12.231.670) |
 | Cara akses | Dijalankan lokal lewat Docker (tidak ada server publik) — lihat Bab 2 |
 | Versi dokumen | 15 November 2026 |
 
@@ -51,8 +51,8 @@ Ada dua mode; stack yang dijalankan sama, yang berbeda hanya kontrak mana yang d
 
 | Mode | File yang diklik dua kali | Dipakai untuk |
 |---|---|---|
-| Chain lokal (chainId 31337) | `jalankan-stack-lokal.bat` | **Demo alarm tampering** end-to-end: log direkam → dirusak → alarm muncul |
-| Sepolia (testnet publik) | `jalankan-dashboard-sepolia.bat` | Menunjukkan kontrak v4.0.0 yang asli di testnet (tabel biasanya kosong karena collector menulis ke chain lokal — normal) |
+| Chain lokal (chainId 31337) | `stack-lokal.bat` | **Demo alarm tampering** end-to-end: log direkam → dirusak → alarm muncul |
+| Sepolia (testnet publik) | `dashboard-sepolia.bat` | Menunjukkan kontrak v4.0.0 yang asli di testnet (tabel biasanya kosong karena collector menulis ke chain lokal — normal) |
 | Mematikan stack | `matikan-stack.bat` | Berhenti kerja; data tidak dihapus |
 
 1. Nyalakan **Docker Desktop**, tunggu ikon paus berhenti berkedip (± 1–3 menit).
@@ -64,7 +64,7 @@ Ada dua mode; stack yang dijalankan sama, yang berbeda hanya kontrak mana yang d
    cp .env.example .env
    ```
 
-3. Klik dua kali `jalankan-stack-lokal.bat` (demo alarm) atau `jalankan-dashboard-sepolia.bat`
+3. Klik dua kali `stack-lokal.bat` (demo alarm) atau `dashboard-sepolia.bat`
    (kontrak testnet). Setara lewat terminal:
 
    ```bash
@@ -101,8 +101,8 @@ Akun ber-role pada kontrak Sepolia v4.0.0:
 | Role | Alamat | Hak |
 |---|---|---|
 | ADMIN (owner) | `0x6BBd8F8c13dF812fbDEB6E13145E82F7c74e9297` | Semua operasi: tambah/ubah/hapus aset, kelola role |
-| SOC_ANALYST | `0x78ab74A8d8AA1490ECB3F806fE1e25f40DcF88a0` | Tambah & ubah aset; tidak boleh menghapus |
-| AUDITOR | `0x5B2f712b539171b1Ff4b6812AAB09A6F6b15a5d0` | Hanya melihat (read-only) |
+| SOC_ANALYST | `0x0725f41186fB0c2fc99893b303f74d0421d23437` (kelompok pengaudit) | Tambah & ubah aset; tidak boleh menghapus |
+| AUDITOR | `0x0EB6a47d5284390BF37B924386547F970b2b0dd9` (kelompok pengaudit) | Hanya melihat (read-only) |
 
 Alamat tanpa role akan ditolak saat login — bukti otorisasi ditegakkan di kontrak, bukan hanya di tampilan.
 
@@ -184,7 +184,7 @@ manual. Karena log immutable, penyerang tidak punya cara menimpa hash aslinya.
 ```bash
 docker compose --profile local down -v
 find infra/siem-batches -type f ! -name '.gitkeep' -delete
-# lalu klik dua kali jalankan-stack-lokal.bat  ->  0 log, 0 aset, 0 user
+# lalu klik dua kali stack-lokal.bat  ->  0 log, 0 aset, 0 user
 ```
 
 ---
@@ -228,7 +228,7 @@ kontrak yang benar, bukan kerusakan.
 | Semua container berhenti | Kemungkinan `matikan-stack.bat` pernah diklik — nyalakan lagi lewat file `.bat` di Bab 2.2 |
 | Kontrak tidak ditemukan setelah laptop menyala ulang | Chain lokal kembali ke blok 0 dan kontraknya hilang — jalankan `docker compose --profile local up -d` sekali lagi (service `deploy` men-deploy ulang otomatis) |
 | Tab Registry aset `0 aset` padahal chain berisi aset | Mode "masuk tanpa wallet" bersifat hanya-baca — pakai "masuk sebagai alamat ini" atau login dengan wallet |
-| Tabel aset/data user kosong pada mode Sepolia | Normal: collector menulis ke chain lokal, bukan Sepolia — pakai `jalankan-stack-lokal.bat` untuk melihat data yang mengalir |
+| Tabel aset/data user kosong pada mode Sepolia | Normal: collector menulis ke chain lokal, bukan Sepolia — pakai `stack-lokal.bat` untuk melihat data yang mengalir |
 | Tombol Tambah aset / Tambah user mati | Akunmu AUDITOR atau sedang di mode hanya-baca — login dengan akun ADMIN/SOC_ANALYST |
 
 ---
@@ -246,6 +246,7 @@ kontrak yang benar, bukan kerusakan.
 | `README.md` | Peta requirement brief → implementasi + panduan teknis |
 | `STATUS.md` | Checkpoint status proyek: apa yang sudah jadi, bukti uji, sisa pekerjaan |
 
-Catatan keterbatasan yang kami nyatakan terbuka: kontrak di Sepolia belum diverifikasi di
-Etherscan (alamat, tx hash, dan ABI tersedia di repo), dan AUDITOR pada kontrak testnet saat ini
-memakai akun uji tim.
+Catatan keterbatasan yang kami nyatakan terbuka: kontrak Sepolia **belum** diverifikasi di
+Etherscan (perlu API key), tetapi source-nya **sudah terverifikasi di Blockscout & Sourcify**
+sehingga bisa dibaca langsung: `https://eth-sepolia.blockscout.com/address/0xB18DA38f4d54e342178C0fC23218FF1b8fCb645f`.
+Role Yasin (#2) belum didaftarkan di kontrak 29 Nov — lihat `deployments.json`.
