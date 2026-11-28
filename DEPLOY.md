@@ -9,26 +9,32 @@ Dokumen ini dipakai Vincent (Smart Contract / Web3 Lead) untuk men-deploy
 
 ---
 
-## ✅ v4.0 — SUDAH di-deploy ulang ke Sepolia (11 Nov 2026)
+## ✅ v4.0 — LIVE di Sepolia (redeploy 29 Nov 2026)
 
 | Item | Nilai |
 |---|---|
-| Contract Address | `0x08129667d39d7e380Ac08d1359FeB5AD85b796e9` |
+| Contract Address | `0xB18DA38f4d54e342178C0fC23218FF1b8fCb645f` |
 | Versi | `4.0.0` (registry aset + RBAC 3 role) |
-| Tx deploy | `0x55dcef0670a07e63b97e853c17b23c5175ab77740b3e024263a40775a1a5311a` |
-| Blok / waktu | 12108967 · 11 Nov 2026 10:04:48 WIB |
-| Role terpasang | ADMIN `0x6BBd…e9297` · SOC_ANALYST `0x78ab…88a0` · AUDITOR `0x5B2f…a5d0` (akun uji) |
-| Uji CRUD di testnet | `ASSET-001`: create (`0xd058b32d…`) → update (`0xdc011de3…`) → delete (`0x4d3a6c7b…`), `getAssetCount` balik `0` |
+| Tx deploy | `0x3f4c0a86f10679827eace097ae445edc2618ba2d88c37715224c29f4033c6299` |
+| Blok / waktu | 12231670 · 29 Nov 2026 01:18:36 WIB |
+| Setting compile | solc **0.8.26** · optimizer **ON runs 200** · EVM **paris** · viaIR OFF (runtime **12.717 byte** — sama dengan `npx hardhat compile` di repo) |
+| Role terpasang | ADMIN `0x6BBd…e9297` · SOC_ANALYST `0x0725…3437` + AUDITOR `0x0EB6…0dd9` (kelompok pengaudit eksternal) |
+| Uji CRUD di testnet | `ASSET-001`: create (`0xd4901c89…`, 1.199.323 gas) → update (`0x985c80fc…`, 67.925) → delete (`0x6675f71b…`, 107.056) → create ulang (`0xd84df06b…`, 1.019.706); `getAssetCount` = 1 |
 
-Kontrak v3.0 lama (`0x1E6b…0BbBd`) **sudah tidak dipakai**. Fungsi baru tidak bisa
-"ditambal" ke kontrak yang sudah live, jadi deploy ulang memang satu-satunya jalan.
-Riwayat lengkap setiap tx ada di [`deployments.json`](deployments.json).
+**Riwayat deploy sebelumnya (tidak dipakai lagi):**
+
+| Alamat | Tanggal | Catatan |
+|---|---|---|
+| `0x08129667d39d7e380Ac08d1359FeB5AD85b796e9` | 11 Nov 2026 | v4.0.0, tapi di-deploy dari Remix dengan **optimizer OFF + solc 0.8.34 + EVM default** → runtime 19.377 byte (tidak cocok dengan build repo, gas deploy 30,7 juta). Digantikan 29 Nov 2026. |
+| `0x1E6b3BFb571910e05080dDD16ecc2AC0f760BbBd` | 10 Okt 2026 | v3.0 — belum punya registry aset. |
+
+⚠️ **Pelajaran penting:** kalau deploy dari Remix, set eksplisit solc `0.8.26`, `Enable optimization` + `runs 200`, dan EVM `paris`. Default Remix (solc terbaru, optimizer off) menghasilkan bytecode yang tidak bisa diverifikasi ulang dari repo. Cek hasilnya: `eth_getCode` harus **12.717 byte** dan metadata CBOR-nya berakhir `…64736f6c634300081a0033` (solc 0.8.26).
 
 **Sisa yang masih terbuka:**
 
-- AUDITOR masih dipegang **akun uji Vincent** (`0x5B2f…a5d0`), bukan akun Nat. Begitu
-  alamat Nat (#6) tersedia: `removeRole(0x5B2f…)` lalu `addAuditor(<alamat Nat>)`.
-- (opsional) Verifikasi kontrak di Etherscan · deploy ke Amoy.
+- Role Yasin `0x78ab…88a0` **belum** didaftarkan di kontrak 29 Nov — jalankan `addAnalyst` saat backend diarahkan ke Sepolia.
+- Alamat **Nat (#6)** → `addAuditor(<alamat Nat>)`.
+- (opsional) Verifikasi di Etherscan · deploy ke Amoy.
 
 Bagian 0-10 di bawah tetap berlaku kalau nanti perlu deploy lagi (Amoy, mainnet, atau
 redeploy berikutnya) — langkahnya tidak berubah, hanya network-nya.

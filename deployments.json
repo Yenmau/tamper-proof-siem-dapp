@@ -3,57 +3,68 @@
   "11155111": {
     "network": "sepolia",
     "contract": "SIEMLogger",
-    "address": "0x08129667d39d7e380Ac08d1359FeB5AD85b796e9",
-    "deployTxHash": "0x55dcef0670a07e63b97e853c17b23c5175ab77740b3e024263a40775a1a5311a",
-    "deployBlock": 12108967,
-    "deployedAt": "2026-11-11T10:04:48+07:00",
+    "address": "0xB18DA38f4d54e342178C0fC23218FF1b8fCb645f",
+    "deployTxHash": "0x3f4c0a86f10679827eace097ae445edc2618ba2d88c37715224c29f4033c6299",
+    "deployBlock": 12231670,
+    "deployedAt": "2026-11-29T01:18:36+07:00",
     "version": "4.0.0",
     "explorer": "https://sepolia.etherscan.io/address/",
+    "explorerSourceVerified": "https://eth-sepolia.blockscout.com/address/",
+    "sourceVerifiedAt": "2026-11-29 (Blockscout + Sourcify; Etherscan belum diverifikasi karena perlu API key)",
     "roles": {
       "ADMIN": "0x6BBd8F8c13dF812fbDEB6E13145E82F7c74e9297",
-      "SOC_ANALYST": "0x78ab74A8d8AA1490ECB3F806fE1e25f40DcF88a0",
-      "AUDITOR": "0x5B2f712b539171b1Ff4b6812AAB09A6F6b15a5d0"
+      "SOC_ANALYST": "0x0725f41186fB0c2fc99893b303f74d0421d23437",
+      "AUDITOR": "0x0EB6a47d5284390BF37B924386547F970b2b0dd9"
     },
-    "rolesNote": "AUDITOR = akun uji Vincent (sementara). Kalau alamat Nat (#6) sudah tersedia: removeRole(0x5B2f...) lalu addAuditor(<alamat Nat>).",
+    "rolesNote": "ADMIN = owner/deployer (otomatis saat deploy). SOC_ANALYST & AUDITOR = alamat kelompok pengaudit eksternal (tugas matkul). Yasin (0x78ab74A8…88a0) SENGAJA belum didaftarkan di kontrak ini — jalankan addAnalyst saat bagian backend diarahkan ke Sepolia. Akun uji lama 0x5B2f712b…a5d0 TIDAK punya role di kontrak ini.",
     "previousDeployment": {
-      "address": "0x1E6b3BFb571910e05080dDD16ecc2AC0f760BbBd",
-      "version": "3.0.0",
-      "deployedAt": "2026-10-10T22:30:12+07:00",
-      "note": "v3.0 — belum punya registry aset. Digantikan oleh deploy v4.0 di atas."
+      "address": "0x08129667d39d7e380Ac08d1359FeB5AD85b796e9",
+      "version": "4.0.0",
+      "deployedAt": "2026-11-11T10:04:48+07:00",
+      "note": "Digantikan 29 Nov 2026. Di-deploy dari Remix dengan setting salah (solc 0.8.34, optimizer OFF, EVM default) sehingga runtime bytecode-nya 19.377 byte vs 12.717 byte milik build repo — fungsinya benar, tapi artefaknya tidak bisa diverifikasi ulang dari repo. Karena itu di-redeploy."
     },
     "evidence": {
+      "addAnalyst_audit_group": {
+        "tx": "0x2edfab4458053eead95bd4377148d0fdb29c68cdb3d9c2ac275f1958ad25ef79",
+        "block": 12231682,
+        "at": "2026-11-29T01:21:00+07:00",
+        "gasUsed": 132844,
+        "arg": "addAnalyst(0x0725f41186fB0c2fc99893b303f74d0421d23437) — SOC_ANALYST kelompok pengaudit"
+      },
+      "addAuditor_audit_group": {
+        "tx": "0x57b6e3e8890f69c6c65416d30e483ec2adbf494341f7f2417ba4d36f2112d83c",
+        "block": 12231683,
+        "at": "2026-11-29T01:21:12+07:00",
+        "gasUsed": 312177,
+        "arg": "addAuditor(0x0EB6a47d5284390BF37B924386547F970b2b0dd9) — AUDITOR kelompok pengaudit"
+      },
       "createAsset": {
-        "tx": "0xd058b32d6a86651e5201922b8b34ffd849eb7f27006cf3fba647b172e13b2a05",
-        "block": 12109017,
-        "at": "2026-11-11T10:15:24+07:00",
-        "gasUsed": 1022303,
+        "tx": "0xd4901c89a57c7f3f50f3327f42a4161f540b0629da812518c35d16857fb920e1",
+        "block": 12231688,
+        "at": "2026-11-29T01:22:36+07:00",
+        "gasUsed": 1199323,
         "arg": "ASSET-001 / Server Dell R740 / hardware / Rack A1"
       },
       "updateAsset": {
-        "tx": "0xdc011de3d17a64ba5186be6ed64fb3be513ace39706602c3f9116d311c26a072",
-        "block": 12109030,
-        "at": "2026-11-11T10:18:00+07:00",
-        "gasUsed": 69350,
+        "tx": "0x985c80fc1559aebcaae25a690e1110809ea6c5154a4737c12e82e90f7f4a5a37",
+        "block": 12231693,
+        "at": "2026-11-29T01:23:36+07:00",
+        "gasUsed": 67925,
         "arg": "ASSET-001 / Server Dell R740 (v2) / hardware / Rack B2"
       },
       "deleteAsset": {
-        "tx": "0x4d3a6c7b6a8576ce2bccd197dc95a6c4e772143b662ade30e0704ee9b8bb309e",
-        "block": 12109031,
-        "at": "2026-11-11T10:18:12+07:00",
-        "gasUsed": 108913,
-        "arg": "ASSET-001 (setelah delete: getAssetCount = 0, getAsset('ASSET-001') revert AssetNotFound)"
+        "tx": "0x6675f71bce9d170eccfed9baad8e2df950ee9a76cd7d64c055d253bb9e89b568",
+        "block": 12231699,
+        "at": "2026-11-29T01:25:00+07:00",
+        "gasUsed": 107056,
+        "arg": "ASSET-001 — sesudah delete: getAssetCount = 0, getAsset('ASSET-001') revert AssetNotFound"
       },
-      "addAnalyst_yasin": {
-        "tx": "0xe0ca12127e68d3863121ef8423d441424e61b6252ca9a8307b285db636275019",
-        "block": 12108978,
-        "at": "2026-11-11T10:07:00+07:00",
-        "gasUsed": 133429
-      },
-      "addAuditor_uji": {
-        "tx": "0xd82c85d98e2c31f0feb6fe0e7c9f3f795c2fa1984007beacf60b3bbf1c527769",
-        "block": 12108984,
-        "at": "2026-11-11T10:08:24+07:00",
-        "gasUsed": 133408
+      "createAsset_final": {
+        "tx": "0xd84df06b47d442e23b1c48056f74149fac95cf2509bf163f1caae838da182331",
+        "block": 12231707,
+        "at": "2026-11-29T01:27:00+07:00",
+        "gasUsed": 1019706,
+        "arg": "ASSET-001 / Server Dell R740 / hardware / Rack A1 — ditulis ulang supaya kontrak berakhir dengan 1 aset (getAssetCount = 1)"
       }
     }
   },
