@@ -9,7 +9,7 @@ bukti CRUD aset di kontrak baru tercatat on-chain).
 
 | Item | Nilai |
 |---|---|
-| `main` terakhir | `04c62f9` (merge PR #22 — semua referensi diarahkan ke kontrak 29 Nov) |
+| Commit di `main` | `04c62f9` (PR #22 — dokumen & alamat kontrak 29 Nov) · `ac347ba8` (PR #23 — checkpoint ini) |
 | PR / issue terbuka | 0 / 0 |
 | CI di `main` | ✅ hijau (3 job di `04c62f9`: kontrak+backend, dashboard, stack) |
 | Test | 22 kontrak · 59 backend+API · 16 smoke API |
