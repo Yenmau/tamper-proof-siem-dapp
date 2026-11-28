@@ -25,7 +25,7 @@ export default function Header({
   return (
     <header className="mb-6 border-b border-soc-line pb-4">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-xl font-semibold text-slate-100">🛡️ Tamper-Proof SIEM</h1>
+        <h1 className="text-xl font-semibold text-slate-100">Tamper-Proof SIEM</h1>
         <span className="rounded border border-soc-line bg-soc-panel px-2 py-0.5 font-mono text-xs text-slate-400">
           {config.networkName} · chainId {config.chainId}
         </span>

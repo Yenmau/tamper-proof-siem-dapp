@@ -25,7 +25,7 @@ Batch dibuat tiap `BATCH_SIZE` baris (default 20) atau tiap `FLUSH_INTERVAL_MS` 
 
 > Kalau yang diinginkan **stack lengkap** (chain + collector + dashboard),
 > jalankan `docker compose --profile local up -d --build` dari **root repo**
-> (lihat `README.md` bagian 🐳). Jangan menjalankan kedua compose bersamaan:
+> (lihat `README.md` bagian). Jangan menjalankan kedua compose bersamaan:
 > nama container (`siem-victim`), port 2222, dan folder `siem-batches` sama.
 
 Mode berdiri sendiri (hanya server korban, untuk kerja #3):

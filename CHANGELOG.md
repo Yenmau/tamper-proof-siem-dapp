@@ -74,7 +74,7 @@ tetap **immutable**.
   semua tombol tulis mati; mode hanya-baca tetap menampilkan tabel & alarm.
 - Pipeline lama tidak rusak di v4.0: batch log direkam (253.904 gas), serangan
   hapus baris → `TamperingDetected` (52.452 gas) → dashboard memunculkan banner
-  merah dan status 🔴 TAMPERED.
+  merah dan status TAMPERED.
 
 ---
 
@@ -215,7 +215,7 @@ tetap sama. Bagian ini mencatat perubahan di sekitarnya supaya jejaknya jelas.
   sebagai UTF-8; CI sekarang **menolak** file ini kalau kembali non-UTF-8.
 - **`logCollector.js` tidak memuat `.env` sama sekali**, padahal
   `integration/README.md` menyuruh `cp .env.example .env` — akibatnya
-  `❌ ENV CONTRACT_ADDRESS belum di-set` walau `.env` sudah diisi. Sekarang
+  `ENV CONTRACT_ADDRESS belum di-set` walau `.env` sudah diisi. Sekarang
   membaca `integration/backend/.env` **relatif ke lokasi skrip**, jadi skrip
   bisa dijalankan dari root repo tanpa `export` manual.
 - **`merkleCollector.js` memuat `.env` relatif current working directory**
@@ -249,7 +249,7 @@ tetap sama. Bagian ini mencatat perubahan di sekitarnya supaya jejaknya jelas.
   yang hilang hanya perbandingan baris demi baris.
 - **Baru: deteksi "salah skrip".** Sebelum mengirim alarm, `logHash` on-chain
   dibandingkan dengan hasil hitung mode lain untuk file yang sama. Kalau cocok,
-  skrip mencetak `⚠️ SALAH SKRIP` dan **menahan transaksi** — supaya
+  skrip mencetak `SALAH SKRIP` dan **menahan transaksi** — supaya
   `isTampered` tidak tercemar alarm palsu (flag itu satu arah, tidak bisa
   dikembalikan ke `false`).
 - **File tanpa baris berisi tidak lagi menghasilkan root `"0x"`** (dulu semua
@@ -288,10 +288,10 @@ belum terpenuhi.
 
 | Role | Nilai enum | Tulis log (`recordLogHash`) | Verifikasi + alarm (`verifyLogIntegrity`) | Verifikasi gratis (`verifyLogIntegrityView`) | Kelola role |
 |---|---|---|---|---|---|
-| `ADMIN` | 3 | ✅ | ✅ | ✅ | ✅ |
-| `SOC_ANALYST` | 2 | ✅ | ✅ | ✅ | ❌ |
-| `AUDITOR` | 1 | ❌ | ❌ | ✅ | ❌ |
-| `NONE` (publik) | 0 | ❌ | ❌ | ✅ (baca publik) | ❌ |
+| `ADMIN` | 3 | Ya | Ya | Ya | Ya |
+| `SOC_ANALYST` | 2 | Ya | Ya | Ya | Tidak |
+| `AUDITOR` | 1 | Tidak | Tidak | Ya | Tidak |
+| `NONE` (publik) | 0 | Tidak | Tidak | (baca publik) | Tidak |
 
 **Alasan `AUDITOR` sengaja read-only** — prinsip *separation of duties*:
 auditor tidak boleh punya kemampuan mengubah data yang dia audit, karena

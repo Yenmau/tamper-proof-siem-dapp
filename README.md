@@ -1,4 +1,4 @@
-# 🛡️ Tamper-Proof SIEM dApp
+#Tamper-Proof SIEM dApp
 
 Sistem alarm anti-hapus log berbasis blockchain. Log server ditandai dengan
 **hash SHA-256**, lalu hash itu "dikunci" di smart contract Ethereum. Kalau
@@ -15,13 +15,13 @@ di MongoDB karena tidak layak dibayar gas dan tidak perlu publik.
 dengan setting compile yang benar sehingga bytecode-nya cocok dengan build repo) — lihat
 [`deployments.json`](deployments.json) dan [`HANDOVER.md`](HANDOVER.md).
 
-📍 **Status terkini, bukti uji, dan sisa pekerjaan: [`STATUS.md`](STATUS.md)**
+**Status terkini, bukti uji, dan sisa pekerjaan: [`STATUS.md`](STATUS.md)**
 
-📖 **Panduan penggunaan aplikasi (untuk penilai): [`CARA-PAKAI.md`](CARA-PAKAI.md)** — versi PDF: [`docs/CARA-PAKAI-Tamper-Proof-SIEM.pdf`](docs/CARA-PAKAI-Tamper-Proof-SIEM.pdf)
+**Panduan penggunaan aplikasi (untuk penilai): [`CARA-PAKAI.md`](CARA-PAKAI.md)** — versi PDF: [`docs/CARA-PAKAI-Tamper-Proof-SIEM.pdf`](docs/CARA-PAKAI-Tamper-Proof-SIEM.pdf)
 
 ---
 
-## 📋 Peta Requirement Tugas → Implementasi
+## Peta Requirement Tugas → Implementasi
 
 Ringkasan untuk penilaian: di mana setiap poin brief dipenuhi.
 
@@ -41,7 +41,7 @@ Ringkasan untuk penilaian: di mana setiap poin brief dipenuhi.
 
 ---
 
-## 👥 Pembagian Peran Tim
+## Pembagian Peran Tim
 
 | # | Peran | Nama | Tanggung jawab |
 |---|---|---|---|
@@ -58,25 +58,25 @@ Ringkasan untuk penilaian: di mana setiap poin brief dipenuhi.
 
 ---
 
-## ✅ Status Deliverable
+## Status Deliverable
 
 | # | Deliverable | Status | Lokasi |
 |---|---|---|---|
-| 1 | Kode kontrak `SIEMLogger.sol` | ✅ selesai, lulus **22 test** | [`contracts/SIEMLogger.sol`](contracts/SIEMLogger.sol) |
-| 2 | Fungsi pencatatan hash | ✅ `recordLogHash` + `recordLogHashBatch` | — |
-| 3 | Fungsi verifikasi integritas | ✅ `verifyLogIntegrity` + `verifyLogIntegrityView` | — |
-| 4 | Otorisasi 3 role (Admin, SOC Analyst, Auditor) | ✅ selesai (v3.0), dipakai juga oleh registry aset (v4.0) | lihat [Matriks RBAC](#-rbac--3-role) |
-| 5 | File ABI (JSON) | ✅ 60 entri, dibuat otomatis (`npm run export-abi`) & dicek CI | [`contracts/SIEMLogger.json`](contracts/SIEMLogger.json) |
-| 6 | Bytecode (bonus) | ✅ 8.948 byte | [`contracts/SIEMLogger.bytecode.txt`](contracts/SIEMLogger.bytecode.txt) |
-| 7 | Deploy testnet + Contract Address | ✅ **Sepolia** `0xB18DA38f…fCb645f` (v4.0.0, 11 Nov 2026) | [`deployments.json`](deployments.json) |
-| 8 | Kit integrasi (backend + frontend) | ✅ selesai & diuji end-to-end | [`integration/`](integration/) |
-| 9 | **Authentication login pakai wallet address** | ✅ halaman login + role dibaca dari kontrak | [`Login.jsx`](integration/frontend/src/components/Login.jsx) |
-| 10 | **Registry aset on-chain (CRUD penuh)** | ✅ `createAsset` / `updateAsset` / `deleteAsset` (v4.0) | `contracts/SIEMLogger.sol` · test 16-22 |
-| 11 | **Off-chain CRUD data user (Express + MongoDB)** | ✅ REST API + tanda tangan wallet | [`integration/backend/api/`](integration/backend/api/README.md) |
+| 1 | Kode kontrak `SIEMLogger.sol` | selesai, lulus **22 test** | [`contracts/SIEMLogger.sol`](contracts/SIEMLogger.sol) |
+| 2 | Fungsi pencatatan hash | `recordLogHash` + `recordLogHashBatch` | — |
+| 3 | Fungsi verifikasi integritas | `verifyLogIntegrity` + `verifyLogIntegrityView` | — |
+| 4 | Otorisasi 3 role (Admin, SOC Analyst, Auditor) | selesai (v3.0), dipakai juga oleh registry aset (v4.0) | lihat [Matriks RBAC](#-rbac--3-role) |
+| 5 | File ABI (JSON) | 60 entri, dibuat otomatis (`npm run export-abi`) & dicek CI | [`contracts/SIEMLogger.json`](contracts/SIEMLogger.json) |
+| 6 | Bytecode (bonus) | 8.948 byte | [`contracts/SIEMLogger.bytecode.txt`](contracts/SIEMLogger.bytecode.txt) |
+| 7 | Deploy testnet + Contract Address | **Sepolia** `0xB18DA38f…fCb645f` (v4.0.0, 11 Nov 2026) | [`deployments.json`](deployments.json) |
+| 8 | Kit integrasi (backend + frontend) | selesai & diuji end-to-end | [`integration/`](integration/) |
+| 9 | **Authentication login pakai wallet address** | halaman login + role dibaca dari kontrak | [`Login.jsx`](integration/frontend/src/components/Login.jsx) |
+| 10 | **Registry aset on-chain (CRUD penuh)** | `createAsset` / `updateAsset` / `deleteAsset` (v4.0) | `contracts/SIEMLogger.sol` · test 16-22 |
+| 11 | **Off-chain CRUD data user (Express + MongoDB)** | REST API + tanda tangan wallet | [`integration/backend/api/`](integration/backend/api/README.md) |
 
 ---
 
-## 🔐 RBAC — 3 Role
+## RBAC — 3 Role
 
 ```solidity
 enum Role { NONE, AUDITOR, SOC_ANALYST, ADMIN }
@@ -84,10 +84,10 @@ enum Role { NONE, AUDITOR, SOC_ANALYST, ADMIN }
 
 | Role | Nilai | Tulis log | Verifikasi + alarm | Verifikasi gratis (`View`) | Aset: create/update | Aset: delete | Kelola role |
 |---|---|---|---|---|---|---|---|
-| `ADMIN` | 3 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `SOC_ANALYST` | 2 | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
-| `AUDITOR` | 1 | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ |
-| `NONE` (publik) | 0 | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ |
+| `ADMIN` | 3 | Ya | Ya | Ya | Ya | Ya | Ya |
+| `SOC_ANALYST` | 2 | Ya | Ya | Ya | Ya | Tidak | Tidak |
+| `AUDITOR` | 1 | Tidak | Tidak | Ya | Tidak | Tidak | Tidak |
+| `NONE` (publik) | 0 | Tidak | Tidak | Ya | Tidak | Tidak | Tidak |
 
 **Kenapa `AUDITOR` sengaja read-only?** Prinsip *separation of duties* —
 auditor tidak boleh bisa mengubah data yang dia audit; kalau bisa, hasil
@@ -100,7 +100,7 @@ Role lain diberikan oleh ADMIN lewat `setRole` / `addAnalyst` / `addAuditor` /
 
 ---
 
-## 🛠️ Tech Stack
+##Tech Stack
 
 - **Solidity** `0.8.26` (optimizer runs 200, EVM `paris`)
 - **Remix IDE** — tempat kerja utama Vincent: https://remix.ethereum.org
@@ -115,7 +115,7 @@ Role lain diberikan oleh ADMIN lewat `setRole` / `addAnalyst` / `addAuditor` /
 
 ---
 
-## 📌 Fitur
+## Fitur
 
 - **Log Integrity Check** — hash SHA-256 batch log disimpan on-chain.
 - **Tamper Detection** — event `TamperingDetected` saat hash server ≠ hash
@@ -126,7 +126,7 @@ Role lain diberikan oleh ADMIN lewat `setRole` / `addAnalyst` / `addAuditor` /
 
 ---
 
-## 📂 Struktur Repo
+## Struktur Repo
 
 ```
 tamper-proof-siem-dapp/
@@ -174,7 +174,7 @@ tamper-proof-siem-dapp/
 
 ---
 
-## 📖 API Smart Contract
+## API Smart Contract
 
 ### Fungsi inti (sama seperti v1.0 — aman untuk Yasin & Joseph)
 
@@ -222,7 +222,7 @@ tamper-proof-siem-dapp/
 | **`AssetDeleted(assetId, by, timestamp)`** | **saat aset dihapus** | dashboard — bukti permanen bahwa data pernah ada lalu dihapus |
 | `LogRecorded(logId, logHash, timestamp)` | saat hash dikunci | Yasin (konfirmasi) |
 | `LogVerified(logId, currentHash, isMatch, timestamp)` | tiap verifikasi | Joseph (log aktivitas) |
-| **`TamperingDetected(logId, expectedHash, actualHash)`** | **hash server ≠ on-chain** | **Joseph → 🔴 ALARM** |
+| **`TamperingDetected(logId, expectedHash, actualHash)`** | **hash server ≠ on-chain** | **Joseph → ALARM** |
 | `RoleAssigned(account, role)` / `RoleRevoked(account, previousRole)` | saat role diubah | audit |
 | `AdminAdded(account)` / `AdminRemoved(account)` | saat role ADMIN berubah | kompatibilitas v2.0 |
 
@@ -239,7 +239,7 @@ tamper-proof-siem-dapp/
 
 ---
 
-## 🧪 Menjalankan Test (opsional)
+## Menjalankan Test (opsional)
 
 ```bash
 npm install
@@ -253,52 +253,52 @@ Hasil yang diharapkan (sudah dijalankan, 22 test lolos):
 ```
 SIEMLogger v4.0
   A. Dasar & RBAC
-    ✔ 1. deploy: owner jadi ADMIN pertama, VERSION 4.0.0
-    ✔ 2. setRole: ADMIN -> SOC_ANALYST / AUDITOR, nama role benar
-    ✔ 3. SOC_ANALYST boleh menulis log, tapi TIDAK boleh kelola role
-    ✔ 4. AUDITOR read-only: boleh lihat & verifyLogIntegrityView, TIDAK boleh tulis
-    ✔ 5. akun tanpa role (NONE): tidak bisa tulis, tapi tetap bisa baca
-    ✔ 6. ADMIN bisa menambah ADMIN lain & mencabutnya
-    ✔ 7. proteksi & validasi role
+LULUS 1. deploy: owner jadi ADMIN pertama, VERSION 4.0.0
+LULUS 2. setRole: ADMIN -> SOC_ANALYST / AUDITOR, nama role benar
+LULUS 3. SOC_ANALYST boleh menulis log, tapi TIDAK boleh kelola role
+LULUS 4. AUDITOR read-only: boleh lihat & verifyLogIntegrityView, TIDAK boleh tulis
+LULUS 5. akun tanpa role (NONE): tidak bisa tulis, tapi tetap bisa baca
+LULUS 6. ADMIN bisa menambah ADMIN lain & mencabutnya
+LULUS 7. proteksi & validasi role
   B. Fungsi inti (kompatibel v1.0)
-    ✔ 8. recordLogHash menyimpan hash + getLogStatus mengembalikannya
-    ✔ 9. logId tidak bisa didaftarkan dua kali
+LULUS 8. recordLogHash menyimpan hash + getLogStatus mengembalikannya
+LULUS 9. logId tidak bisa didaftarkan dua kali
         gas verifyLogIntegrity (cocok) = 45701
-    ✔ 10. verifyLogIntegrity: hash cocok -> true, TIDAK ada alarm
-    ✔ 11. verifyLogIntegrity: HASH DIUBAH -> false + event TamperingDetected
-    ✔ 12. verifyLogIntegrityView: gratis, hasil sama, tidak mengubah state
-    ✔ 13. logId yang belum terdaftar -> LogNotFound
-    ✔ 14. recordLogHashBatch: impor banyak log
+LULUS 10. verifyLogIntegrity: hash cocok -> true, TIDAK ada alarm
+LULUS 11. verifyLogIntegrity: HASH DIUBAH -> false + event TamperingDetected
+LULUS 12. verifyLogIntegrityView: gratis, hasil sama, tidak mengubah state
+LULUS 13. logId yang belum terdaftar -> LogNotFound
+LULUS 14. recordLogHashBatch: impor banyak log
         1 log  (single tx)  = 208708 gas
         5 log  (1 batch tx) = 845333 gas
         rata-rata batch     = 169066 gas/log
-    ✔ 15. gas: batch lebih murah per log daripada single
+LULUS 15. gas: batch lebih murah per log daripada single
   C. Registry aset — CRUD on-chain (v4.0)
-    ✔ 16. createAsset: ADMIN & SOC_ANALYST boleh, data tersimpan + event
-    ✔ 17. createAsset: RBAC & validasi (outsider/auditor ditolak, id/nama kosong, duplikat)
-    ✔ 18. updateAsset: ubah data, updatedBy/updatedAt tercatat, RBAC & validasi
-    ✔ 19. deleteAsset: HANYA ADMIN, data benar-benar hilang, daftar tetap konsisten
-    ✔ 20. canManageAssets: helper UI sesuai RBAC
+LULUS 16. createAsset: ADMIN & SOC_ANALYST boleh, data tersimpan + event
+LULUS 17. createAsset: RBAC & validasi (outsider/auditor ditolak, id/nama kosong, duplikat)
+LULUS 18. updateAsset: ubah data, updatedBy/updatedAt tercatat, RBAC & validasi
+LULUS 19. deleteAsset: HANYA ADMIN, data benar-benar hilang, daftar tetap konsisten
+LULUS 20. canManageAssets: helper UI sesuai RBAC
         gas createAsset = 233422
         gas updateAsset = 52085
         gas deleteAsset = 59959
-    ✔ 21. gas CRUD aset (bahan laporan)
-    ✔ 22. log tetap IMMUTABLE walau aset bisa di-CRUD (prinsip keamanan tidak dilanggar)
+LULUS 21. gas CRUD aset (bahan laporan)
+LULUS 22. log tetap IMMUTABLE walau aset bisa di-CRUD (prinsip keamanan tidak dilanggar)
 
   22 passing
 
 Uji API off-chain (butuh stack hidup): `node integration/backend/api/smoke-test.js`
-  ✔ tanpa login wallet -> 401        ✔ INSERT (ADMIN) -> 201        ✔ UPDATE (SOC_ANALYST) -> 200
-  ✔ role NONE -> 403                 ✔ INSERT duplikat -> 409       ✔ UPDATE oleh AUDITOR -> 403
-  ✔ DELETE oleh SOC_ANALYST -> 403   ✔ DELETE oleh ADMIN -> 200     ✔ tanda tangan sekali pakai -> 409
+LULUS tanpa login wallet -> 401LULUS INSERT (ADMIN) -> 201LULUS UPDATE (SOC_ANALYST) -> 200
+LULUS role NONE -> 403LULUS INSERT duplikat -> 409LULUS UPDATE oleh AUDITOR -> 403
+LULUS DELETE oleh SOC_ANALYST -> 403LULUS DELETE oleh ADMIN -> 200LULUS tanda tangan sekali pakai -> 409
   16 lulus, 0 gagal
 ```
 
 ---
 
-## 🚀 Cara Deploy ke Testnet
+## Cara Deploy ke Testnet
 
-> ✅ **Sudah dilakukan di Sepolia** — lihat [`deployments.json`](deployments.json).
+> **Sudah dilakukan di Sepolia** — lihat [`deployments.json`](deployments.json).
 > Langkah di bawah untuk Amoy atau re-deploy.
 
 Ikuti langkah lengkap di **[`DEPLOY.md`](DEPLOY.md)**. Ringkasnya:
@@ -312,7 +312,7 @@ Ikuti langkah lengkap di **[`DEPLOY.md`](DEPLOY.md)**. Ringkasnya:
 
 ---
 
-## 🐳 Jalankan Seluruh Stack (satu perintah)
+## Jalankan Seluruh Stack (satu perintah)
 
 Semua bagian tim sudah disatukan di [`docker-compose.yml`](docker-compose.yml):
 chain + deploy kontrak + server korban (#3) + collector (#2) + MongoDB +
@@ -342,12 +342,12 @@ Alamat kontrak **tidak perlu disalin manual**: `deploy` menulisnya ke volume
 docker exec siem-victim sh -c 'f=$(ls /siem-batches/auth-*.log); sed -i "1d" "$f"'
 sleep 40
 docker logs siem-collector | tail -5
-#   🔴 TAMPERED victim-server/auth-…
+# TAMPERED victim-server/auth-…
 #   alarm tercatat on-chain (gas 52429)
 ```
 
-Dashboard yang sedang terbuka langsung menampilkan banner **🚨 TAMPERING
-DETECTED** + judul tab berkedip, baris log menjadi 🔴 TAMPERED, dan panel
+Dashboard yang sedang terbuka langsung menampilkan banner **TAMPERING
+DETECTED** + judul tab berkedip, baris log menjadi TAMPERED, dan panel
 *Bukti Merkle per baris* membuktikan baris mana yang berubah — dihitung ulang di
 browser terhadap Merkle Root on-chain, bukan dari backend.
 
@@ -403,7 +403,7 @@ docker compose --profile local down -v
 
 ---
 
-## 🔌 Integration Kit (sambungan ke tim)
+## Integration Kit (sambungan ke tim)
 
 Folder [`integration/`](integration/) berisi titik sambung ke Yasin & Joseph.
 Detail lengkap di [`integration/README.md`](integration/README.md).
@@ -423,7 +423,7 @@ Detail lengkap di [`integration/README.md`](integration/README.md).
 > tanpa private key) dan mode `batch` di kedua collector (banyak `logId` dalam satu
 > transaksi) dijelaskan di [`integration/README.md`](integration/README.md).
 
-> ⚠️ Satu `logId` hanya boleh dikelola **satu** skrip backend. `logCollector.js`
+>Satu `logId` hanya boleh dikelola **satu** skrip backend. `logCollector.js`
 > mengirim SHA-256 file utuh, `merkleCollector.js` mengirim Merkle Root — untuk
 > file yang sama keduanya berbeda, jadi pengecekan silang = alarm palsu.
 
@@ -443,13 +443,13 @@ node integration/backend/logCollector.js watch  integration/backend/sample/auth.
 ```
 
 Alur lengkap yang sudah diuji end-to-end di node lokal: `record` → `watch`
-(🟢 AMAN) → isi file log diubah → `watch` (🔴 TAMPERED) → file log dihapus →
-`watch` (🔴 FILE LOG HILANG) — keduanya memancarkan event `TamperingDetected`
+(AMAN) → isi file log diubah → `watch` (TAMPERED) → file log dihapus →
+`watch` (FILE LOG HILANG) — keduanya memancarkan event `TamperingDetected`
 dengan `logId` yang terbaca, dan `isTampered` menjadi `true` on-chain.
 
 ---
 
-## 🗺️ Roadmap
+##Roadmap
 
 - [x] **v1.0** — `recordLogHash`, `verifyLogIntegrity`, `getLogStatus`.
 - [x] **v2.0** — verifikasi gratis (`view`), batch record, custom error,
@@ -457,18 +457,18 @@ dengan `logId` yang terbaca, dan `isTampered` menjadi `true` on-chain.
 - [x] **v3.0** — RBAC 3 role (Admin / SOC Analyst / Auditor),
       `setRole` / `removeRole` / `addAnalyst` / `addAuditor`,
       event `RoleAssigned` / `RoleRevoked`.
-- [x] **v3.1** — deploy pertama ke Sepolia ✅ (`0x1E6b3BFb571910e05080dDD16ecc2AC0f760BbBd`,
+- [x] **v3.1** — deploy pertama ke Sepolia (`0x1E6b3BFb571910e05080dDD16ecc2AC0f760BbBd`,
       sudah digantikan oleh deploy v4.0);
       Amoy + verifikasi explorer menyusul.
 - [x] **v4.0** — registry aset on-chain dengan CRUD penuh (`createAsset` /
       `updateAsset` / `deleteAsset` / `getAsset`), RBAC diperluas ke data aset,
       event `AssetCreated`/`AssetUpdated`/`AssetDeleted`. Hash log tetap immutable.
-      **Redeploy ke Sepolia ✅ 29 Nov 2026** (`0xB18DA38f4d54e342178C0fC23218FF1b8fCb645f`) — setting compile
+      **Redeploy ke Sepolia 29 Nov 2026** (`0xB18DA38f4d54e342178C0fC23218FF1b8fCb645f`) — setting compile
       disamakan dengan repo (solc 0.8.26, optimizer runs 200, EVM paris) sehingga runtime bytecode
       `12.717 byte` cocok dengan `npx hardhat compile`; role kelompok pengaudit terpasang dan
       CRUD aset diuji ulang di testnet (`ASSET-001`: create → update → delete → create ulang,
       `getAssetCount` = 1). Deploy 11 Nov dihentikan karena bytecode-nya tidak bisa diverifikasi ulang.
-      **Deploy ulang pertama ke Sepolia ✅ 11 Nov 2026** (`0x08129667d39d7e380Ac08d1359FeB5AD85b796e9`) + role didaftarkan ulang
+      **Deploy ulang pertama ke Sepolia 11 Nov 2026** (`0x08129667d39d7e380Ac08d1359FeB5AD85b796e9`) + role didaftarkan ulang
       (ADMIN / SOC_ANALYST / AUDITOR) + CRUD aset diuji di testnet
       (`ASSET-001`: create → update → delete, `getAssetCount` balik `0`).
 - [ ] **v4.0** (kalau waktu cukup) — hash disimpan sebagai `bytes32`
@@ -476,7 +476,7 @@ dengan `logId` yang terbaca, dan `isTampered` menjadi `true` on-chain.
 
 ---
 
-## ❓ FAQ
+## FAQ
 
 **Kenapa data user tidak disimpan di blockchain?**
 Karena isinya data pribadi (nama, email) dan tidak perlu bisa diverifikasi publik.

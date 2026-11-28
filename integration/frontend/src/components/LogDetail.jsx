@@ -15,7 +15,7 @@ export default function LogDetail({ entry, config, contract, onEvent }) {
     ["Direkam", fmtTime(entry.timestamp)],
     ["Verifikasi terakhir", entry.verifiedAt ? fmtTime(entry.verifiedAt) : "- (belum pernah dicek backend)"],
     ["Direkam oleh", shortAddr(entry.recordedBy)],
-    ["Status", entry.isTampered ? "🔴 TAMPERED" : "🟢 AMAN"],
+    ["Status", entry.isTampered ? "TAMPERED" : "AMAN"],
   ];
   return (
     <div className="rounded border border-soc-line bg-soc-panel p-4">

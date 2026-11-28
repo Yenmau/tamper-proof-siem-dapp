@@ -1,4 +1,4 @@
-# 🤝 HANDOVER — dari #1 (Smart Contract) ke Tim
+# HANDOVER — dari #1 (Smart Contract) ke Tim
 
 Dokumen serah terima. Ditulis oleh **Vincent (#1 — Smart Contract Developer / Web3 Lead)**.
 Terakhir diperbarui: 2026-11-29 (kontrak v4.0 **di-redeploy ke Sepolia dengan setting compile yang benar**, role kelompok pengaudit terpasang, CRUD aset teruji ulang).
@@ -13,7 +13,7 @@ apa yang sudah jadi, apa yang mereka terima, dan dari mana mereka mulai.
 
 ---
 
-## 1. Kontrak sudah LIVE di Sepolia ✅
+## 1. Kontrak sudah LIVE di Sepolia
 
 | Item | Nilai |
 |---|---|
@@ -36,7 +36,7 @@ Selalu baca alamat terbaru dari `deployments.json`, jangan hardcode di banyak te
 ### Yasin (#2 — Cryptographic & Backend Engineer)
 
 Terima: Contract Address, chainId `11155111`, RPC URL, ABI, dan **role SOC_ANALYST**.
-⚠️ Per 29 Nov 2026 role Yasin **belum** didaftarkan di kontrak baru — minta Vincent menjalankan
+Per 29 Nov 2026 role Yasin **belum** didaftarkan di kontrak baru — minta Vincent menjalankan
 `addAnalyst(0x78ab74A8d8AA1490ECB3F806fE1e25f40DcF88a0)` saat bagian backend diarahkan ke Sepolia.
 Titik mulai: [`integration/backend/`](integration/backend/) — `logCollector.js`, `merkleCollector.js`, `.env.example`, `sample/auth.log`.
 
@@ -44,8 +44,8 @@ Ada **dua** skrip backend, pilih salah satu per `logId` (jangan dicampur):
 
 | Skrip | `logHash` yang dikirim | Butuh MongoDB |
 |---|---|---|
-| `logCollector.js` | SHA-256 seluruh file log | ❌ |
-| `merkleCollector.js` | Merkle Root (hash per baris) | ✅ |
+| `logCollector.js` | SHA-256 seluruh file log | Tidak |
+| `merkleCollector.js` | Merkle Root (hash per baris) | Ya |
 
 Catatan operasional:
 
@@ -93,11 +93,11 @@ dan gratis (0 gas). Tidak ada fungsi tulis yang dipanggil dari frontend.
 
 | Akun | Alamat publik | Role | Status |
 |---|---|---|---|
-| Vincent (#1, owner/deployer) | `0x6BBd8F8c13dF812fbDEB6E13145E82F7c74e9297` | ADMIN | ✅ otomatis saat deploy |
-| Yasin (#2, backend) | `0x78ab74A8d8AA1490ECB3F806fE1e25f40DcF88a0` | SOC_ANALYST | ⏳ **belum didaftarkan di kontrak 29 Nov** (menyusul saat backend dipakai) |
-| Kelompok pengaudit (matkul) | `0x0725f41186fB0c2fc99893b303f74d0421d23437` | SOC_ANALYST | ✅ terpasang (blok 12231682) |
-| Kelompok pengaudit (matkul) | `0x0EB6a47d5284390BF37B924386547F970b2b0dd9` | AUDITOR | ✅ terpasang (blok 12231683) |
-| Nat (#6, auditor) | — | AUDITOR | ⏳ menunggu alamat (akan menggantikan akun uji di atas) |
+| Vincent (#1, owner/deployer) | `0x6BBd8F8c13dF812fbDEB6E13145E82F7c74e9297` | ADMIN | otomatis saat deploy |
+| Yasin (#2, backend) | `0x78ab74A8d8AA1490ECB3F806fE1e25f40DcF88a0` | SOC_ANALYST | **belum didaftarkan di kontrak 29 Nov** (menyusul saat backend dipakai) |
+| Kelompok pengaudit (matkul) | `0x0725f41186fB0c2fc99893b303f74d0421d23437` | SOC_ANALYST | terpasang (blok 12231682) |
+| Kelompok pengaudit (matkul) | `0x0EB6a47d5284390BF37B924386547F970b2b0dd9` | AUDITOR | terpasang (blok 12231683) |
+| Nat (#6, auditor) | — | AUDITOR | menunggu alamat (akan menggantikan akun uji di atas) |
 
 Yang masih pending:
 
@@ -109,7 +109,7 @@ Yang masih pending:
 Cara minta role: kirim **alamat publik** ke Vincent — format `0x...` (42 karakter),
 diambil dari bagian **Ethereum** di MetaMask (bukan Bitcoin/Solana/Tron/Stellar).
 
-> ⚠️ Hanya alamat publik. **Jangan pernah** mengirim seed phrase atau private key ke siapa pun,
+>Hanya alamat publik. **Jangan pernah** mengirim seed phrase atau private key ke siapa pun,
 > termasuk ke Vincent.
 
 Setelah di-set, cek sendiri dari Remix: `getRoleName(0x<alamatmu>)` harus mengembalikan
@@ -132,7 +132,7 @@ Setelah di-set, cek sendiri dari Remix: `getRoleName(0x<alamatmu>)` harus mengem
 |---|---|---|
 | `LogRecorded(logId, logHash, timestamp)` | hash dikunci | Yasin (konfirmasi) |
 | `LogVerified(logId, currentHash, isMatch, timestamp)` | tiap verifikasi | Joseph (log aktivitas) |
-| **`TamperingDetected(logId, expectedHash, actualHash)`** | **hash server ≠ on-chain** | **Joseph → 🔴 ALARM** |
+| **`TamperingDetected(logId, expectedHash, actualHash)`** | **hash server ≠ on-chain** | **Joseph → ALARM** |
 
 > `logId` pada event **tidak di-index** (sengaja), supaya isinya bisa dibaca langsung dari
 > payload event. Kalau di-index, dashboard tidak akan tahu log mana yang bermasalah.
@@ -213,11 +213,11 @@ Branch yang disarankan:
 
 ## 7. Yang JANGAN dilakukan
 
-- ❌ Mengubah signature 3 fungsi inti (`recordLogHash`, `verifyLogIntegrity`, `getLogStatus`) —
+- Mengubah signature 3 fungsi inti (`recordLogHash`, `verifyLogIntegrity`, `getLogStatus`) —
   dokumen backend & frontend sudah mengacu ke situ.
-- ❌ Commit file `.env` (sudah ditutup `.gitignore`).
-- ❌ Deploy kontrak baru lalu lupa memperbarui `deployments.json`.
-- ❌ Meminta/mengirim private key atau seed phrase.
+- Commit file `.env` (sudah ditutup `.gitignore`).
+- Deploy kontrak baru lalu lupa memperbarui `deployments.json`.
+- Meminta/mengirim private key atau seed phrase.
 
 ---
 

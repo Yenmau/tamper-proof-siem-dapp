@@ -24,10 +24,10 @@ const baris = [];
 function catat(nama, ok, info) {
   if (ok) {
     lulus++;
-    baris.push(`  ✔ ${nama}${info ? `  (${info})` : ""}`);
+    baris.push(`LULUS ${nama}${info ? `  (${info})` : ""}`);
   } else {
     gagal++;
-    baris.push(`  ✘ ${nama}  -> ${info}`);
+    baris.push(`GAGAL ${nama}  -> ${info}`);
   }
 }
 
