@@ -9,9 +9,9 @@ bukti CRUD aset di kontrak baru tercatat on-chain).
 
 | Item | Nilai |
 |---|---|
-| `main` terakhir | `0cab1a0` (merge PR #21 — PR dokumen alamat kontrak baru sedang berjalan) |
+| `main` terakhir | `04c62f9` (merge PR #22 — semua referensi diarahkan ke kontrak 29 Nov) |
 | PR / issue terbuka | 0 / 0 |
-| CI di `main` | ✅ hijau (3 workflow di `d39b3f7`: kontrak+backend, dashboard, stack) |
+| CI di `main` | ✅ hijau (3 job di `04c62f9`: kontrak+backend, dashboard, stack) |
 | Test | 22 kontrak · 59 backend+API · 16 smoke API |
 | Kontrak Sepolia (LIVE) | `0xB18DA38f4d54e342178C0fC23218FF1b8fCb645f` — **v4.0.0** (deploy ulang 29 Nov 2026 01:18 WIB, blok 12.231.670; runtime **12.717 byte** = cocok dengan build repo) |
 | Role Sepolia | ADMIN `0x6BBd…e9297` · SOC_ANALYST `0x0725…3437` · AUDITOR `0x0EB6…0dd9` (dua terakhir = kelompok pengaudit eksternal) · Yasin `0x78ab…88a0` **belum** didaftarkan (menyusul) |
